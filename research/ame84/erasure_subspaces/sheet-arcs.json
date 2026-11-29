@@ -1,0 +1,41 @@
+{
+  "published": {
+    "eligible_masks": 1155,
+    "minimum_over_angle_histogram": {
+      "1": 1155
+    },
+    "balanced_nullity_histogram": {
+      "0": 1155
+    },
+    "zero_frames": []
+  },
+  "circulant_112": {
+    "eligible_masks": 1071,
+    "minimum_over_angle_histogram": {
+      "1": 133,
+      "2": 735,
+      "3": 203
+    },
+    "balanced_nullity_histogram": {
+      "0": 1071
+    },
+    "zero_frames": []
+  },
+  "direct_checks": [
+    {
+      "mask": 1761,
+      "label": 0,
+      "norm_squared_transition_sum_scaled_64": "457/15"
+    },
+    {
+      "mask": 3506,
+      "label": 0,
+      "norm_squared_transition_sum_scaled_64": "457/15"
+    },
+    {
+      "mask": 2899,
+      "label": 0,
+      "norm_squared_transition_sum_scaled_64": "457/15"
+    }
+  ]
+}

@@ -77,6 +77,16 @@ GF(4) 선형 OA1024와 이진 이차 부호족의 세 지지집합 유형을 전
 
 고정 스핀 후보 중 $3/35$ 미만의 가능성을 이 하한이 열어 두는 경우는 $S=2$뿐이다. **$1/125$를 달성한 상태는 이번에 찾지 못했다.** 별도로 여덟 자리를 정육면체 꼭짓점에 두고 두 자리의 오비탈 방향과 스핀에 따라 위상을 바꿨다. 두 오비탈 조합과 세 축에서 384개 이산 설정을 정수 검산한 최저값은 $3/35$였다. 연속 각도 최적화 24회에서도 35개 분할을 다시 계산해 보니 엄격한 개선은 확인되지 않았다. 이 위상 실험에서는 전체 스핀을 고정하지 않았다. [위상 탐색 코드](research/ame84/orbital_spin/orbital_phases.py) · [24회 실행 결과](research/ame84/orbital_spin/orbital-phases.json)
 
+### 네 개의 7입자 상태를 합칠 때 생기는 간섭
+
+1번 입자의 값을 계산 기저에서 고정하면 공개 후보는 네 개의 AME(7,4)로 나뉜다. 각 상태의 35개 세 입자 축약행렬은 모두 $I_{64}/64$다. 그런데 2·4·7번 입자에서는 서로 다른 두 상태 사이의 비대각 블록 12개가 남고, 각 블록의 제곱 노름은 $1/64$다. 이 12개가 전체 손실 $3/35$를 설명한다. 보내온 검산 ZIP을 실행해 결과 JSON 전체가 일치함을 확인했고, 공개 진폭에서 행렬곱으로 독립 검산했다. [검산 코드](research/ame84/erasure_subspaces/frames.py) · [35개 분할 결과](research/ame84/erasure_subspaces/frames.json)
+
+**네 상태 중 하나만 바꿔서는 기록을 깰 수 없다.** 공개 후보에서 7입자 상태 하나를 고정하고, 상대 상태는 16,384차원의 임의의 복소 벡터로 허용했다. 35개 세 입자 부분계에서 두 상태 사이에 남는 간섭의 합에는 양의 하한이 있다. 원래 상태 셋을 유지하면 여섯 쌍 모두에 이 하한이 적용되어, 네 번째 상태와 네 상태의 가중치를 자유롭게 바꿔도 $L\ge3/35$다. 같은 하한을 7입자 AME를 유지하는 2,226개 연속 중첩족에서도 검산했다. [하한의 유도와 적용 범위](research/ame84/erasure_subspaces/REPORT.md) · [연속 각도 검산](research/ame84/erasure_subspaces/sheet-arcs.json)
+
+네 상태가 이루는 부분공간 자체를 바꾼 4,193,280개 설정도 정확히 검사했다. 최저 손실은 $3/35$였다. 1247의 비대각 항을 12개에서 4개로 줄인 최선의 설정은 이 분할의 점수를 3에서 1로 낮췄지만, 다른 네 분할에 1씩 생겨 전체는 $5/35$였다. 두 그래프에서 부분공간을 연속적으로 바꾼 72회와 1247에 더 높은 가중치를 준 27회에서도 엄격한 개선은 없었다. [이산 설정과 정수 검산](research/ame84/erasure_subspaces/paired-labels.json) · [연속 최적화 기록](research/ame84/erasure_subspaces/search.json)
+
+오비탈·스핀 표현에서 정확한 AME는 전체 스핀을 최소 세 값에 걸쳐 가져야 하고 $1/8\le p(S=2)\le3/4$여야 한다. 공개 후보는 이미 $p(S=2)=25/64$이고 두 스핀 모멘트도 정확히 6과 57이다. 따라서 스핀만으로는 이 후보를 정답과 구별할 수 없다. 수치 후보에는 모멘트 편차로 정한 손실 하한을 쓰고, 마지막 판정은 35개 분할의 대각·비대각 오차를 함께 계산해 내렸다. [정확한 스핀 분포](research/ame84/erasure_subspaces/spin-moments.json)
+
 ### 왜 3/35 미만이 어려운가
 
 입자 (1,5), (2,6), (3,7), (4,8)을 각각 최대 얽힘 쌍으로 준비해 보자. **{1,2,3,4}**를 고르면 각 쌍의 반쪽만 모이므로 그 네 입자는 완전히 혼합된다. 그런데 **{1,2,5,6}**을 고르면 얽힘 쌍 두 개를 통째로 가져온다. 이 네 입자의 상태는 순수하고 바깥의 네 입자와 얽혀 있지 않다. 실제 AME에서는 이 두 선택을 포함한 **35개 선택 모두**에서 최대 혼합을 달성해야 한다. 모든 분할이 같은 65,536개의 복소 진폭을 서로 다르게 배열해 사용하기 때문에, 한 분할에 맞춰 바꾼 위상은 다른 분할에도 영향을 준다.
@@ -246,6 +256,16 @@ Put one electron at each of eight sites and choose two orbitals and two spin pro
 | Theoretical lower bound on $L$ | 99/245 | 41/245 | **1/125** | 13/35 | 11/5 |
 
 Among the fixed-spin sectors, only $S=2$ has a lower bound that leaves room for $L<3/35$. **We found no state attaining 1/125.** In a separate test, we placed the eight sites at the vertices of a cube and varied joint phases according to orbital direction and spin on each bond. Across two orbital pairs and three Cartesian axes, the lowest of 384 discrete settings checked by integer arithmetic was $3/35$. Recomputing all 35 cuts after 24 continuous-angle optimization runs yielded no verified strict improvement. Total spin was free in this phase experiment. [Phase search](research/ame84/orbital_spin/orbital_phases.py) · [Results for all 24 runs](research/ame84/orbital_spin/orbital-phases.json)
+
+### Interference between four seven-site states
+
+Conditioning the published candidate on site 1 in the computational basis gives four AME(7,4) states. Each has 35 three-site marginals equal to $I_{64}/64$. On sites 2, 4 and 7, however, 12 off-diagonal blocks between distinct states survive, each of squared norm $1/64$. They account for the entire loss of $3/35$. We ran the supplied audit archive, matched its full result JSON and independently checked the matrices from the published amplitudes. [Checker](research/ame84/erasure_subspaces/frames.py) · [All 35 cut results](research/ame84/erasure_subspaces/frames.json)
+
+**Replacing just one of the four states cannot beat the record.** We held one seven-site state of the published candidate fixed and allowed its partner to be any normalized vector in the full 16,384-dimensional complex space. The sum of transition-block errors over the 35 three-site subsystems has a positive lower bound. Keeping three of the original states puts this bound on all six pairs, giving $L\ge3/35$ even if the fourth state and all four weights vary freely. We also verified the same bound on 2,226 continuous superposition families that preserve seven-site AME. [Derivation and scope](research/ame84/erasure_subspaces/REPORT.md) · [All-angle check](research/ame84/erasure_subspaces/sheet-arcs.json)
+
+We also tested 4,193,280 settings that change the four-dimensional subspace itself. Their exact minimum was $3/35$. The best setting that cut the number of exceptional cross blocks from 12 to four reduced the penalty on 1247 from 3 to 1. Four other cuts gained a penalty of 1 each, giving an overall loss of $5/35$. Across two graphs, 72 continuous subspace searches and 27 additional runs prioritizing 1247 likewise gave no verified strict improvement. [Discrete settings and integer checks](research/ame84/erasure_subspaces/paired-labels.json) · [Continuous optimization logs](research/ame84/erasure_subspaces/search.json)
+
+In the orbital–spin encoding an exact AME needs weight in at least three total-spin sectors, with $1/8\le p(S=2)\le3/4$. The published candidate already has $p(S=2)=25/64$ and spin moments exactly 6 and 57. These moments cannot distinguish it from a solution. For numerical candidates we used a loss lower bound based on moment deviations and evaluated both diagonal and off-diagonal errors on all 35 cuts for the final test. [Exact spin distribution](research/ame84/erasure_subspaces/spin-moments.json)
 
 ### Why it is hard to go below 3/35
 
