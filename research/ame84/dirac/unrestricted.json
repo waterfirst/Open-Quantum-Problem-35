@@ -1,0 +1,37 @@
+{
+  "random_seed": 840404,
+  "complex_amplitudes": 65536,
+  "maxiter": 130,
+  "runs": [
+    {
+      "start": "dirac",
+      "kick": 0.09,
+      "initial": 0.33934806815233326,
+      "loss": 0.08571428571430187,
+      "steps": 37,
+      "evaluations": 40,
+      "reason": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+    },
+    {
+      "start": "dirac_and_two_permutations",
+      "kick": 0.18,
+      "initial": 0.6005733101013484,
+      "loss": 0.08571428571430133,
+      "steps": 33,
+      "evaluations": 37,
+      "reason": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+    },
+    {
+      "start": "three_different_defect_states",
+      "kick": 0.2,
+      "initial": 0.5061229775822138,
+      "loss": 0.08571428571428975,
+      "steps": 28,
+      "evaluations": 31,
+      "reason": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+    }
+  ],
+  "best_terminal": 0.08571428571428975,
+  "exact_after_rounding": "3626773985945030518774229/42312354155407850035355435",
+  "strictly_below": false
+}

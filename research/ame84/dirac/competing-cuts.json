@@ -1,0 +1,14 @@
+{
+  "seed": 840412,
+  "candidate_seeds": 13,
+  "complex_span_dimension": 12,
+  "distinct_defect_cuts": 12,
+  "span_runs": 96,
+  "best_span_loss": 0.08571428571425099,
+  "free_amplitude_runs": 32,
+  "best_free_amplitude_loss": 0.08571428571428351,
+  "exact_loss_after_rounding": "5999999157520101061481/69999989910200363585943",
+  "exactly_below": false,
+  "span_above_1e_8": 0,
+  "free_above_1e_8": 1
+}
