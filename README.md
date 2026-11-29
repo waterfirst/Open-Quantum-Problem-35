@@ -4,11 +4,23 @@
 
 **Partial result.** Our AME(8,4) search improved its own exact loss from 8/35 to 3/35. The candidate supplies an upper bound on the minimum loss. Whether the minimum over all pure states is zero remains undetermined by this work. [LeftToSolve problem](https://lefttosolve.com/p/OpenQuantumProblem35.oqp_35) · [English and Korean research note](PROGRESS.md)
 
-## 세 상태를 그림으로 비교하기
+## 그림으로 보는 문제의 의미
 
-![두 작은 AME 상태와 8입자 후보의 분할 및 스펙트럼](figures/ame-spectra.png)
+![물음표가 붙은 8입자 목표와, 존재가 알려진 4입자·6입자 AME를 나란히 놓은 개념도](figures/ame-concept.png)
 
-목표 상태가 존재한다면 현재 후보와의 충실도는 최대 1/4다. 한 분할에서 이 한계를 달성하는 부호 배열 24가지를 직접 구성했다. [개념도, 거리 한계의 증명, 수리 실험](figures/README.md)
+구슬 하나가 입자 하나다. $\mathrm{AME}(n,d)$에서 $n$은 입자 수, $d$는 각 입자가 가질 수 있는 서로 직교하는 기저 상태의 수다. 흰 선은 입자를 반으로 나누는 방법 **한 가지**를 보여 준다. 연구에서 검사하는 분할에는 원에서 서로 떨어진 구슬을 한쪽으로 고르는 경우도 포함된다. 리본은 전체 상태를 표현하기 위한 그림이다.
+
+**오른쪽 원의 질문은 이렇다.** 4준위 입자 8개가 하나의 순수 상태에 있을 때, 어느 4개를 골라도 그 네 입자에서 가능한 256개의 직교 결과가 어떤 측정 기저에서든 똑같은 확률로 나올 수 있을까? 그렇다면 선택한 네 입자의 축약 상태는 $I_{256}/256$이다. 전체는 순수한데 절반만 보면 완전히 혼합돼 있다는 점이 최대 얽힘의 의미다. 작은 사례에서 같은 조건은 AME(4,3)의 3개 균형 분할, AME(6,2)의 10개 균형 분할에서 성립한다. [원 문제와 정의](https://oqp.iqoqi.oeaw.ac.at/existence-of-absolutely-maximally-entangled-pure-states)
+
+## 왜 마지막 분할이 어려운가
+
+입자 (1,5), (2,6), (3,7), (4,8)을 각각 최대 얽힘 쌍으로 준비해 보자. **{1,2,3,4}**를 고르면 각 쌍의 반쪽만 모이므로 그 네 입자는 완전히 혼합된다. 그런데 **{1,2,5,6}**을 고르면 얽힘 쌍 두 개를 통째로 가져온다. 이 네 입자의 상태는 순수하고 바깥의 네 입자와 얽혀 있지 않다. 실제 AME에서는 이 두 선택을 포함한 **35개 선택 모두**에서 최대 혼합을 달성해야 한다. 모든 분할이 같은 65,536개의 복소 진폭을 서로 다르게 배열해 사용하기 때문에, 한 분할에 맞춰 바꾼 위상은 다른 분할에도 영향을 준다.
+
+![두 작은 AME 상태와 8입자 후보의 균형 분할별 통과 수와 축약 고유값](figures/ame-spectra.png)
+
+위쪽 띠에서 초록 한 칸은 완벽한 분할 하나다. 아래쪽은 축약 상태의 고유값을 큰 것부터 늘어놓고 이상적인 값이 높이 1이 되도록 그린 것이다. 왼쪽과 가운데는 어느 분할에서도 수평이다. 오른쪽 주황색은 현재 후보에서 실패한 한 분할이다. **256개가 모두 1/256이어야 하는데 64개에만 1/64씩 있고, 나머지 192개는 0**이다. 이 한 곳에서 전체 손실 $3/35$가 나온다.
+
+이 구조는 정답과의 거리에도 한계를 준다. AME(8,4)가 존재한다면 현재 후보와의 충실도(두 상태 내적 절댓값의 제곱)는 **최대 25%**다. 결함 분할의 스펙트럼을 완전히 고치고 이 25%를 달성하는 부호 배열 24가지를 실제로 구성했다. 그중 전체 손실이 가장 낮은 배열에서도 완벽한 분할은 31개, 손실은 $12/35$였다. [거리 한계의 짧은 증명과 24개 수리 결과](figures/README.md)
 
 ## 무엇을 측정했나
 
@@ -86,6 +98,8 @@ python3 "$oa/phase_recombination/curvature.py" "$oa" "$out"
 ```sh
 python3 research/ame84/search_ame84_unitary_circuit.py --output-dir /path/to/new-run
 ```
+
+RTX 5060 Laptop GPU에서 기본 설정의 12회를 모두 마쳤다. 유한 회전을 가한 그래프 초기값 8회의 최저 측정 손실은 0.85700230, 곱상태 초기값 4회에서는 0.87268181였다. 출발 전의 정확한 후보를 포함한 이 프로젝트의 최저 손실은 **3/35**다. [12회 실행 기록](research/ame84/unitary-circuit-run.json) · [실행 당시 코드](https://github.com/waterfirst/Open-Quantum-Problem-35/blob/f55b0a4798e86c88c1132643043ed0c2da878000/research/ame84/search_ame84_unitary_circuit.py)
 
 작은 대조 실험에서는 알려진 AME(4,3)와 AME(6,2)에 두 입자 회전을 가해 일부러 얽힘을 흐트러뜨린 뒤 한 게이트를 다시 최적화했다. 두 경우 모두 복구 손실이 $10^{-13}$ 아래였다. 이 대조 실험은 알려진 상태의 근방에서 최적화와 손실 계산을 검사한다. [대조 실험 코드](research/ame84/unitary_controls.py) · [실측값](research/ame84/unitary-controls.json)
 

@@ -11,6 +11,7 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "research/ame84" if (ROOT / "research/ame84").is_dir() else ROOT
 INK, TEAL, AMBER, MUTED = "#173244", "#007b74", "#b34519", "#546777"
 PAPER, GRID = "#fbfaf6", "#d6dfdd"
 
@@ -50,7 +51,7 @@ def main():
     edges = [(i,(i+1)%5) for i in range(5)] + [(i,5) for i in range(5)]
     for x in product(range(2),repeat=6):
         qubit[x] = (-1)**sum(x[a]*x[b] for a,b in edges)
-    graph = np.load(ROOT / "research/ame84/oa1024/phase_recombination/graph-signs.npy").astype(np.int64)
+    graph = np.load(DATA / "oa1024/phase_recombination/graph-signs.npy").astype(np.int64)
     states = [(4,3,qutrit), (6,2,qubit), (8,4,graph.reshape((4,)*8))]
     fig = plt.figure(figsize=(12,6.4), facecolor=PAPER)
     plt.rcParams.update({"font.family":available_font(),"axes.unicode_minus":False})
