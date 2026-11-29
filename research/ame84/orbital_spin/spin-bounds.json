@@ -1,0 +1,58 @@
+{
+  "spin_casimir_moments_at_AME": [
+    "6",
+    "57"
+  ],
+  "fixed_spin": [
+    {
+      "spin": 0,
+      "sector_dimension": 14,
+      "four_spin_probabilities": [
+        "2/7",
+        "9/14",
+        "1/14"
+      ],
+      "loss_lower_bound": "99/245"
+    },
+    {
+      "spin": 1,
+      "sector_dimension": 84,
+      "four_spin_probabilities": [
+        "3/14",
+        "9/14",
+        "1/7"
+      ],
+      "loss_lower_bound": "41/245"
+    },
+    {
+      "spin": 2,
+      "sector_dimension": 100,
+      "four_spin_probabilities": [
+        "1/10",
+        "3/5",
+        "3/10"
+      ],
+      "loss_lower_bound": "1/125"
+    },
+    {
+      "spin": 3,
+      "sector_dimension": 49,
+      "four_spin_probabilities": [
+        "0",
+        "3/7",
+        "4/7"
+      ],
+      "loss_lower_bound": "13/35"
+    },
+    {
+      "spin": 4,
+      "sector_dimension": 9,
+      "four_spin_probabilities": [
+        "0",
+        "0",
+        "1"
+      ],
+      "loss_lower_bound": "11/5"
+    }
+  ]
+}
