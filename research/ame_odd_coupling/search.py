@@ -104,26 +104,34 @@ def main():
     assert hist[0]==1 and min(w for w in hist if w)>9
     branches = 1 << (19-len(gens))
     q = next(p for p in range(max(20,branches),2*max(20,branches)) if all(p%j for j in range(2,isqrt(p)+1)))
-    # For degree <=9 polynomials with fixed constant, every 9 of 19
-    # nonzero evaluation points determine the other coefficients, by Vandermonde.
-    # Test this with a subset recursion: determinant on points A is
-    # prod(x_i) prod_{i<j}(x_j-x_i) in F_q.
-    def verify_determinants(chosen, first, det):
-        if len(chosen)==9:
-            assert det % q
-            return 1
-        count = 0
-        for x in range(first,21-(9-len(chosen))):
-            update = (det*x)%q
-            for y in chosen:
-                update = update*(x-y)%q
-            count += verify_determinants(chosen+(x,),x+1,update)
-        return count
-    cuts = verify_determinants((),1,1)
-    assert cuts==comb(19,9)
+    # With a fixed constant the nine retained evaluations use powers 1..9.
+    # The ten complementary evaluations use powers 0..9, including the constant.
+    # Both matrices are Vandermonde, with an extra row factor in the first.
+    points = tuple(range(1, 20))
+    def check_minors(size, include_point_factor):
+        checked = 0
+        def visit(start, chosen, determinant):
+            nonlocal checked
+            if len(chosen) == size:
+                assert determinant % q != 0
+                checked += 1
+                return
+            stop = len(points) - (size - len(chosen)) + 1
+            for index in range(start, stop):
+                x = points[index]
+                value = determinant * (x if include_point_factor else 1)
+                for y in chosen:
+                    value = (value * (x-y)) % q
+                visit(index+1, chosen+(x,), value)
+        visit(0, (), 1)
+        return checked
+    cuts = check_minors(9, True)
+    complements = check_minors(10, False)
+    assert cuts == complements == comb(19, 9)
     print(json.dumps(dict(N=19,q=q,d=2*q,branch_count=branches,weight_histogram=dict(sorted(hist.items())),
                          generators=gens,logical_basis=graph_basis_extension(gens,19),
-                         verified_nine_site_subsets=cuts,extendible_cosets_17=trials,
+                         verified_nine_site_subsets=cuts,verified_ten_site_complements=complements,
+                         extendible_cosets_17=trials,
                          good_cosets_on_18=len(good)),indent=2))
 
 if __name__=='__main__':
