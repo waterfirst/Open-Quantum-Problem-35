@@ -41,3 +41,13 @@ python3 research/ame84/biaxial_pairs.py
 ```
 
 These are algebraic arguments with finite integer checks. A topological obstruction to AME(8,4) does not follow from them.
+
+## Lean scope
+
+[BiaxialCorners.lean](BiaxialCorners.lean) checks the interpolation implication for arbitrary real corner scores. If all four are at least a given floor and both mixing parameters belong to [0,1], their bilinear interpolant is at least that floor. The stabilizer-character reduction and the computed endpoint ranks above supply separate premises. The general AME existence proposition is outside the Lean theorem.
+
+Checked with Lean 4.33.1 and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`. From a Mathlib checkout at that revision, run `lake env lean /absolute/path/to/BiaxialCorners.lean`. The successful kernel run reports:
+
+```text
+'ame84_bilinear_corner_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+```

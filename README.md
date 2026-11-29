@@ -82,3 +82,5 @@ python3 research/ame84/search_ame84_unitary_circuit.py --output-dir /path/to/new
 ```
 
 작은 대조 실험에서는 알려진 AME(4,3)와 AME(6,2)에 두 입자 회전을 가해 일부러 얽힘을 흐트러뜨린 뒤 한 게이트를 다시 최적화했다. 두 경우 모두 복구 손실이 $10^{-13}$ 아래였다. 이 대조 실험은 알려진 상태의 근방에서 최적화와 손실 계산을 검사한다. [대조 실험 코드](research/ame84/unitary_controls.py) · [실측값](research/ame84/unitary-controls.json)
+
+소수점 아래의 작은 손실은 수치 근사를 뜻한다. AME(8,4)에서 존재를 보이려면 35개 분할의 행렬 등식을 정확히 증명하거나, 손실 0의 상태가 존재함을 다른 엄밀한 방법으로 보여야 한다. 두 게이트족의 연속 각도 하한에 사용한 일반 보간 보조정리는 Lean 4.33.1에서 별도로 검사했다. [Lean 보조정리와 검산 범위](research/ame84/BIAXIAL.md#lean-scope)
