@@ -1,0 +1,109 @@
+{
+  "seed": 20261130,
+  "projections": 700,
+  "best_loss": 0.22857142857140733,
+  "history": [
+    {
+      "start": "near_best",
+      "sweep": 1,
+      "loss": 0.2807916053768764
+    },
+    {
+      "start": "near_best",
+      "sweep": 2,
+      "loss": 0.27550447450605997
+    },
+    {
+      "start": "near_best",
+      "sweep": 3,
+      "loss": 0.2655081260624623
+    },
+    {
+      "start": "near_best",
+      "sweep": 4,
+      "loss": 0.2841282331117896
+    },
+    {
+      "start": "near_best",
+      "sweep": 5,
+      "loss": 0.2730355993185709
+    },
+    {
+      "start": "near_best",
+      "sweep": 6,
+      "loss": 0.28964633107022486
+    },
+    {
+      "start": "near_best",
+      "sweep": 7,
+      "loss": 0.2876252227979059
+    },
+    {
+      "start": "near_best",
+      "sweep": 8,
+      "loss": 0.27125513133497847
+    },
+    {
+      "start": "near_best",
+      "sweep": 9,
+      "loss": 0.25873331553455303
+    },
+    {
+      "start": "near_best",
+      "sweep": 10,
+      "loss": 0.2816468739199003
+    },
+    {
+      "start": "random",
+      "sweep": 1,
+      "loss": 0.74524369008901
+    },
+    {
+      "start": "random",
+      "sweep": 2,
+      "loss": 0.7056495167656478
+    },
+    {
+      "start": "random",
+      "sweep": 3,
+      "loss": 0.6882211798661133
+    },
+    {
+      "start": "random",
+      "sweep": 4,
+      "loss": 0.6775464744494164
+    },
+    {
+      "start": "random",
+      "sweep": 5,
+      "loss": 0.6699142481412579
+    },
+    {
+      "start": "random",
+      "sweep": 6,
+      "loss": 0.6646765763384697
+    },
+    {
+      "start": "random",
+      "sweep": 7,
+      "loss": 0.661102218869293
+    },
+    {
+      "start": "random",
+      "sweep": 8,
+      "loss": 0.6576333874352549
+    },
+    {
+      "start": "random",
+      "sweep": 9,
+      "loss": 0.6555006535758505
+    },
+    {
+      "start": "random",
+      "sweep": 10,
+      "loss": 0.6529329913633537
+    }
+  ],
+  "solved": false,
+  "limitation": "Finite floating-point alternating projections; not a proof."
+}

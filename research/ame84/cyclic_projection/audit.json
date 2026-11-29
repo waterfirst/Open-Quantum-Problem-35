@@ -1,0 +1,10 @@
+{
+  "stabilizer_bell_product_s0": "81/16",
+  "antisymmetric_probability": "81/4096",
+  "integer_s0_claim": false,
+  "total_count_patterns": 1287,
+  "known_by_support_rule": 741,
+  "not_fixed_by_support_rule": 546,
+  "mixed_U4_multiplicity": 20,
+  "mixed_isotypic_dimension": 40
+}

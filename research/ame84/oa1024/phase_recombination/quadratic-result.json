@@ -1,0 +1,19 @@
+{
+  "reduced_ranks": [
+    14,
+    17
+  ],
+  "support_pattern_counts": [
+    5443,
+    121150
+  ],
+  "binary_quadratic_forms": 35184372088832,
+  "compatible_mask_count": 0,
+  "max_examined_near_radius": 2,
+  "nearest_example_loss_numerator": 3,
+  "nearest_example_bad_cuts": [
+    7
+  ],
+  "field_alone_best_passing": 32,
+  "hermitian_alone_best_passing": 34
+}

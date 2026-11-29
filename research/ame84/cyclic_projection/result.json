@@ -1,0 +1,54 @@
+{
+  "method": "Sequential overrelaxed alternating projections, not Douglas-Rachford",
+  "seed": 20261201,
+  "restarts": 1,
+  "sweeps": 40,
+  "projections": 1400,
+  "seconds": 164.24817120283842,
+  "best_loss": 0.8891448040364918,
+  "independent_svd_loss": 0.8891448040364907,
+  "max_eigenvalue_error": 0.011223865912404962,
+  "history": [
+    {
+      "sweep": 5,
+      "alpha": 1.25,
+      "loss": 0.9169620484589294
+    },
+    {
+      "sweep": 10,
+      "alpha": 1.25,
+      "loss": 0.915259035301295
+    },
+    {
+      "sweep": 15,
+      "alpha": 1.25,
+      "loss": 0.9145800881803434
+    },
+    {
+      "sweep": 20,
+      "alpha": 1.25,
+      "loss": 0.9129468945805794
+    },
+    {
+      "sweep": 25,
+      "alpha": 1.25,
+      "loss": 0.9168691166632341
+    },
+    {
+      "sweep": 30,
+      "alpha": 1.0,
+      "loss": 0.8891448040364918
+    },
+    {
+      "sweep": 35,
+      "alpha": 1.0,
+      "loss": 0.8911489867377669
+    },
+    {
+      "sweep": 40,
+      "alpha": 1.0,
+      "loss": 0.892325768004175
+    }
+  ],
+  "proof": false
+}

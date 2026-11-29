@@ -1,0 +1,9 @@
+{
+  "saved_norm": 0.9999999999999949,
+  "mean_purity_svd": 0.004799107142857413,
+  "loss_svd": 0.2285714285714977,
+  "max_eigenvalue_error": 0.003906251325091847,
+  "cuts_passing_eigenvalues_at_1e_8": 23,
+  "all_cuts_verified": 35,
+  "ame_claim": false
+}

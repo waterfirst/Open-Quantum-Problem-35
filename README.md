@@ -1,0 +1,72 @@
+# Open Quantum Problem 35 · AME(8,4)
+
+8개의 4준위 입자를 네 개씩 나누는 35가지 방법 중 **34가지에서 최대 얽힘을 정확히 만족하는 상태**를 공개한다. 이 상태의 정규화 평균 순도 손실은 **3/35 ≈ 0.08571429**다. 같은 손실 함수로 확인한 이 프로젝트의 종전 최저값은 **8/35 ≈ 0.22857143**이었으므로 상대 감소율은 **62.5%**다. 아래 수치는 공개한 진폭에서 정수 연산으로 재현할 수 있다.
+
+**Partial result.** Our AME(8,4) search improved its own exact loss from 8/35 to 3/35. The candidate supplies an upper bound on the minimum loss. Whether the minimum over all pure states is zero remains undetermined by this work. [LeftToSolve problem](https://lefttosolve.com/p/OpenQuantumProblem35.oqp_35) · [English and Korean research note](PROGRESS.md)
+
+## 무엇을 측정했나
+
+각 분할에서 한쪽 네 입자의 축약 밀도행렬을 $\rho_A$라 하자. $\mathcal C$는 1번 입자가 포함된 크기 4의 부분집합 35개다. 순수 상태에서 양쪽의 슈미트 고유값이 같으므로 각 분할을 한 번씩 센다.
+
+$$
+L(\psi)=\frac1{35}\sum_{A\in\mathcal C}\left(256\,\mathrm{Tr}(\rho_A^2)-1\right).
+$$
+
+각 항은 0 이상이며 $\rho_A=I_{256}/256$일 때만 0이다. 모든 분할이 이 조건을 만족하면 $L=0$이고 AME(8,4)다.
+
+| 이 프로젝트에서 계산한 후보 | 최대 얽힘 분할 | 나머지 분할의 슈미트 랭크 | 정확한 손실 |
+|---|---:|---|---:|
+| GF(4) 가중 그래프 | 34/35 | 1개에서 16 | 15/35 |
+| 입자마다 두 큐비트를 묶은 그래프 | 27/35 | 8개에서 각각 128 | 8/35 |
+| OA1024 이차 부호 후보 | 34/35 | 1개에서 64 | **3/35** |
+
+새 후보의 유일한 결함은 **{1,2,4,7} ∣ {3,5,6,8}** 분할에 있다. 그 축약 상태의 고유값은 $1/64$가 64개, 0이 192개다. 이 분할만 $256/64-1=3$을 기여한다. 초기 GF(4) 후보와 새 후보는 모두 34개 분할을 통과하지만, 이처럼 남은 분할의 스펙트럼에 따라 손실이 달라진다. [분할별 정수 검산](research/ame84/oa1024/phase_recombination/direct-marginals.json)
+
+## 후보 벡터와 재현
+
+저장소 루트에서 다음 명령을 실행한다. 독립 검산에는 Python 3과 NumPy만 필요하다. 공개 시 Python 3.14.4와 NumPy 2.3.5에서 검사했다.
+
+```sh
+python3 verify_candidate.py
+```
+
+검산기는 이전 그래프의 인접행렬에서 진폭을 다시 만들고, 새 후보의 두 표현을 각각 읽는다. 각 분할에서 정수 계수행렬 $M$의 그람 행렬 $G=MM^T$를 계산한다. 최대 혼합 여부와 $G^2=kG$를 검사해 랭크와 순도를 정확히 구한다. 예상 출력은 다음과 같다.
+
+```text
+Earlier graph: 27/35 ideal cuts, loss = 8/35
+New candidate (sparse and graph): 34/35 ideal cuts, loss = 3/35
+Cut 1247 | 3568: 64 eigenvalues of 1/64 and 192 zeros
+Relative decrease in loss = 5/8
+```
+
+| 표현 | 정규화와 기저 순서 |
+|---|---|
+| [graph-signs.npy](research/ame84/oa1024/phase_recombination/graph-signs.npy) | 전체 65,536개의 부호를 256으로 나눈다. NumPy의 기본 C 순서로 축 크기를 각각 4로 두면 여덟 입자의 진폭이 된다. |
+| [support.npy](research/ame84/oa1024/support.npy)와 [quadratic-signs.npy](research/ame84/oa1024/phase_recombination/quadratic-signs.npy) | 지지집합을 앞 5개 좌표의 사전순으로 정렬하고 이에 대응하는 부호를 32로 나눈다. 나머지 진폭은 0이다. 이 표현은 위 그래프 표현과 국소 기저 변환으로 연결된다. |
+
+## 중간 과정과 확인한 범위
+
+| 단계 | 결과와 재현 자료 |
+|---|---|
+| 초기 그래프와 결함 수리 | GF(4) 후보의 단일·이중 간선 변경을 조사했다. 한 수리 후보와 원래 상태의 복소 선형결합에 대해 손실의 정확한 식을 얻었다. [초기 탐색](research/ame84/README.md) · [수리 과정과 식](research/ame84/repair34/REPORT.md) |
+| 편광·스핀·연속 최적화 | 국소 기저 회전은 각 분할의 순도를 보존한다. 스핀 교환, 세 입자 위상, 전체 진폭 최적화와 극분해 투영을 비교했다. [이전 그래프](research/ame84/polarization/REPORT.md) · [전체 진폭](research/ame84/expanded/REPORT.md) · [Douglas–Rachford](research/ame84/douglas_rachford/REPORT.md) · [순차 투영](research/ame84/cyclic_projection/REPORT.md) |
+| 필요조건과 Lean | 가정된 AME 주변 순도로부터 중량 열거자와 그림자 부등식을 정확히 검사했다. 이 조건들은 (8,4)에서 모순을 주지 않는다. $3/128$은 이진 유리수다. Lean 자료에는 국소 순도와 조건부 SOS 보조정리가 있다. AME용 SOS 인증서는 아직 없다. [계산 결과](research/ame84/bounds/REPORT.md) · [LocalPurity.lean](research/ame84/expanded/LocalPurity.lean) · [SOSCertificate.lean](research/ame84/bounds/SOSCertificate.lean) |
+| OA1024와 이차 부호 | GF(4) 선형 부호의 1,024개 단어를 사용했다. 이 특정 지지집합에서 이진 이차 부호를 대수적으로 분류한 결과, 이 부호족의 최저 손실은 3/35다. [지지집합](research/ame84/oa1024/REPORT.md) · [이차 부호 탐색 코드](research/ame84/oa1024/phase_recombination/quadratic.py) |
+| 간섭과 곡률 | 희소 후보의 결함 분할은 4×4 랭크 1 블록 64개로 구성된다. 입자를 1부터 세어 $i^{x_2x_3}$을 곱하면 같은 지지집합 위에서 이 분할이 최대 혼합으로 복구된다. 이때 통과하는 분할은 총 22개, 전체 손실은 19/70이다. 그래프 기저에서 계산한 헤시안은 130,950개의 양의 방향과 국소 유니터리 회전에 해당하는 120개의 영방향을 갖는다. 따라서 3/35는 이 궤도를 제외한 엄밀한 국소 최솟값이다. [유도와 간섭 실험](research/ame84/oa1024/phase_recombination/REPORT.md) · [곡률 결과](research/ame84/oa1024/phase_recombination/curvature.json) |
+| 위상과 지지집합의 배제 조건 | 원래 OA에서 모든 4입자 대각 조건은 단어마다 같은 확률을 강제한다. 세제곱근 위상만 쓰면 서로 다른 두 행의 내적에 들어가는 네 단위근의 합을 0으로 만들 수 없다. 또한 표본 시프트 500회 중 원래 OA와 서로소인 382건을 검사했다. 그중 319건에서는 두 행 또는 두 열이 한 자리에서만 겹쳐, 합집합의 2,048개 진폭을 모두 비영으로 유지하는 AME를 만들 수 없다. [표본과 증명](research/ame84/oa1024/shift_audit/REPORT.md) · [좌표로 확인하는 예](research/ame84/oa1024/shift_audit/witness.json) |
+
+전체 유한 계산과 수치 실험의 원본 코드·배열·결과는 각 보고서와 같은 폴더에 있다. 일부 탐색 스크립트는 출력 파일을 다시 쓴다. 새 폴더에서 주요 결과를 재생성하려면 다음과 같이 실행한다. 이 명령은 Python과 NumPy로 이차 부호 탐색, 국소 기저 변환, 두 갈래 간섭의 정수 비용, 곡률 계산을 순서대로 수행한다. 추가 연속 최적화에는 SciPy, 광학 위상의 다항식 검사에는 SymPy, 시프트 이산 탐색에는 Numba가 쓰인다.
+
+```sh
+oa=research/ame84/oa1024
+out=$(mktemp -d)
+python3 "$oa/phase_recombination/quadratic.py" "$oa" "$out"
+python3 "$oa/phase_recombination/interferometer.py" "$oa" "$out"
+python3 "$oa/phase_recombination/curvature.py" "$oa" "$out"
+```
+
+## 양자정보에서의 의미
+
+정확한 AME 텐서는 양자 비밀분산과 홀로그래픽 오류정정 모형의 구성 요소로 쓰인다. 여기서 확인한 것은 한 후보의 정확한 스펙트럼과 제한된 후보족의 배제 결과다. AME(8,4)의 존재성, 최적 손실의 전역 하한, 실제 장치의 오류정정 성능은 이 계산으로 결정되지 않는다. [Helwig & Cui, AME states](https://arxiv.org/abs/1306.2536) · [Pastawski 외, holographic quantum error-correcting codes](https://arxiv.org/abs/1503.06237)
+
+연구 기록과 검산 코드는 AI의 도움을 받아 작성했다. 단계별 보고서는 각 실험을 마친 당시의 기록이다.

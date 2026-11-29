@@ -1,0 +1,358 @@
+{
+  "saved_norm": 0.9999999999999999,
+  "loss": 0.22857142857149948,
+  "cuts": [
+    {
+      "parties": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "purity": 0.003906250000001088,
+      "max_eigenvalue_error": 3.4021532101941032e-09
+    },
+    {
+      "parties": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "purity": 0.003906250000000469,
+      "max_eigenvalue_error": 2.486135027880698e-09
+    },
+    {
+      "parties": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "purity": 0.003906250000000903,
+      "max_eigenvalue_error": 3.5508635333296457e-09
+    },
+    {
+      "parties": [
+        1,
+        2,
+        3,
+        7
+      ],
+      "purity": 0.0039062500000004345,
+      "max_eigenvalue_error": 2.467361040307814e-09
+    },
+    {
+      "parties": [
+        1,
+        2,
+        3,
+        8
+      ],
+      "purity": 0.003906250000000599,
+      "max_eigenvalue_error": 2.7295438981972397e-09
+    },
+    {
+      "parties": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "purity": 0.0078124999999987016,
+      "max_eigenvalue_error": 0.0039062511285135
+    },
+    {
+      "parties": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "purity": 0.003906251455906895,
+      "max_eigenvalue_error": 2.38703133474856e-06
+    },
+    {
+      "parties": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "purity": 0.003906250000000857,
+      "max_eigenvalue_error": 3.280293210672358e-09
+    },
+    {
+      "parties": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "purity": 0.00781249882620428,
+      "max_eigenvalue_error": 0.003906250438128421
+    },
+    {
+      "parties": [
+        1,
+        2,
+        5,
+        6
+      ],
+      "purity": 0.003906250000000334,
+      "max_eigenvalue_error": 2.169503160887737e-09
+    },
+    {
+      "parties": [
+        1,
+        2,
+        5,
+        7
+      ],
+      "purity": 0.003906250000000499,
+      "max_eigenvalue_error": 2.5771401176294395e-09
+    },
+    {
+      "parties": [
+        1,
+        2,
+        5,
+        8
+      ],
+      "purity": 0.00390625000000078,
+      "max_eigenvalue_error": 3.0828271732272206e-09
+    },
+    {
+      "parties": [
+        1,
+        2,
+        6,
+        7
+      ],
+      "purity": 0.003906251455907274,
+      "max_eigenvalue_error": 2.3866206764139655e-06
+    },
+    {
+      "parties": [
+        1,
+        2,
+        6,
+        8
+      ],
+      "purity": 0.003906251455907185,
+      "max_eigenvalue_error": 2.387569299393613e-06
+    },
+    {
+      "parties": [
+        1,
+        2,
+        7,
+        8
+      ],
+      "purity": 0.007812499999998033,
+      "max_eigenvalue_error": 0.00390625106089164
+    },
+    {
+      "parties": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "purity": 0.003906250000001022,
+      "max_eigenvalue_error": 3.765945421826955e-09
+    },
+    {
+      "parties": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "purity": 0.003906251173795431,
+      "max_eigenvalue_error": 2.144471769822791e-06
+    },
+    {
+      "parties": [
+        1,
+        3,
+        4,
+        7
+      ],
+      "purity": 0.0039062500000009185,
+      "max_eigenvalue_error": 3.0837241076636657e-09
+    },
+    {
+      "parties": [
+        1,
+        3,
+        4,
+        8
+      ],
+      "purity": 0.003906250000000985,
+      "max_eigenvalue_error": 3.3729437285724695e-09
+    },
+    {
+      "parties": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "purity": 0.007812498544091793,
+      "max_eigenvalue_error": 0.003906250243894264
+    },
+    {
+      "parties": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "purity": 0.003906250000001228,
+      "max_eigenvalue_error": 4.299013835890042e-09
+    },
+    {
+      "parties": [
+        1,
+        3,
+        5,
+        8
+      ],
+      "purity": 0.003906250000000807,
+      "max_eigenvalue_error": 3.2239113661666763e-09
+    },
+    {
+      "parties": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "purity": 0.007812498544092531,
+      "max_eigenvalue_error": 0.003906250346193617
+    },
+    {
+      "parties": [
+        1,
+        3,
+        6,
+        8
+      ],
+      "purity": 0.003906250000000625,
+      "max_eigenvalue_error": 2.7602338904114676e-09
+    },
+    {
+      "parties": [
+        1,
+        3,
+        7,
+        8
+      ],
+      "purity": 0.0039062500000012655,
+      "max_eigenvalue_error": 4.013256708294138e-09
+    },
+    {
+      "parties": [
+        1,
+        4,
+        5,
+        6
+      ],
+      "purity": 0.003906250000000713,
+      "max_eigenvalue_error": 2.9550001768435807e-09
+    },
+    {
+      "parties": [
+        1,
+        4,
+        5,
+        7
+      ],
+      "purity": 0.0078124999999987545,
+      "max_eigenvalue_error": 0.003906250880234266
+    },
+    {
+      "parties": [
+        1,
+        4,
+        5,
+        8
+      ],
+      "purity": 0.007812499999997959,
+      "max_eigenvalue_error": 0.003906251325091857
+    },
+    {
+      "parties": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "purity": 0.003906250000000801,
+      "max_eigenvalue_error": 3.171043394013806e-09
+    },
+    {
+      "parties": [
+        1,
+        4,
+        6,
+        8
+      ],
+      "purity": 0.003906250000000699,
+      "max_eigenvalue_error": 2.9730654995188677e-09
+    },
+    {
+      "parties": [
+        1,
+        4,
+        7,
+        8
+      ],
+      "purity": 0.003906250000001272,
+      "max_eigenvalue_error": 4.0791382615451566e-09
+    },
+    {
+      "parties": [
+        1,
+        5,
+        6,
+        7
+      ],
+      "purity": 0.003906250000000753,
+      "max_eigenvalue_error": 3.2501568819100213e-09
+    },
+    {
+      "parties": [
+        1,
+        5,
+        6,
+        8
+      ],
+      "purity": 0.00390625000000095,
+      "max_eigenvalue_error": 3.405656171136251e-09
+    },
+    {
+      "parties": [
+        1,
+        5,
+        7,
+        8
+      ],
+      "purity": 0.007812498544092234,
+      "max_eigenvalue_error": 0.003906250242301901
+    },
+    {
+      "parties": [
+        1,
+        6,
+        7,
+        8
+      ],
+      "purity": 0.003906250000000601,
+      "max_eigenvalue_error": 2.8365382148155815e-09
+    }
+  ],
+  "method": "Independent SVD singular values, rather than rho squared",
+  "proof": false
+}

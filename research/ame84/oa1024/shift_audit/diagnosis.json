@@ -1,0 +1,22 @@
+{
+  "graph_nonzero": 65536,
+  "graph_projected_row_counts": [
+    256
+  ],
+  "graph_projected_col_counts": [
+    256
+  ],
+  "oa_nonzero": 1024,
+  "oa_rows": 256,
+  "oa_cols": 256,
+  "oa_rank_before": 64,
+  "oa_rank_after_quarter_wave": 256,
+  "sampled_union_sizes": {
+    "1984": 41,
+    "2048": 382,
+    "2016": 49,
+    "1920": 27,
+    "1024": 1
+  },
+  "all_500_pass_projection": true
+}

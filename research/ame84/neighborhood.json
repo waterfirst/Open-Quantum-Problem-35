@@ -1,0 +1,32 @@
+{
+  "changed_edges": [
+    1,
+    2
+  ],
+  "neighbors": 3486,
+  "best_full_rank_cuts": 34,
+  "score_histogram": {
+    "30": 276,
+    "27": 541,
+    "29": 480,
+    "28": 617,
+    "32": 33,
+    "31": 100,
+    "25": 308,
+    "26": 461,
+    "23": 176,
+    "24": 265,
+    "21": 67,
+    "20": 32,
+    "22": 91,
+    "34": 7,
+    "18": 11,
+    "19": 14,
+    "33": 1,
+    "16": 2,
+    "17": 3,
+    "12": 1
+  },
+  "solution": null,
+  "scope": "Exhaustive radius-two edge-weight neighborhood of one candidate only"
+}

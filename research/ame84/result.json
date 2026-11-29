@@ -1,0 +1,162 @@
+{
+  "seed": 20261129,
+  "ansatz": "symmetric zero-diagonal GF(4) adjacency, polynomial x^2+x+1",
+  "evaluations": 8265,
+  "circulant_total": 256,
+  "circulant_best": 26,
+  "best_full_rank_cuts": 34,
+  "total_unique_balanced_cuts": 35,
+  "best_matrix": [
+    [
+      0,
+      2,
+      3,
+      3,
+      2,
+      0,
+      2,
+      1
+    ],
+    [
+      2,
+      0,
+      1,
+      3,
+      1,
+      0,
+      3,
+      0
+    ],
+    [
+      3,
+      1,
+      0,
+      1,
+      2,
+      2,
+      3,
+      2
+    ],
+    [
+      3,
+      3,
+      1,
+      0,
+      2,
+      3,
+      2,
+      1
+    ],
+    [
+      2,
+      1,
+      2,
+      2,
+      0,
+      1,
+      0,
+      3
+    ],
+    [
+      0,
+      0,
+      2,
+      3,
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      2,
+      3,
+      3,
+      2,
+      0,
+      1,
+      0,
+      2
+    ],
+    [
+      1,
+      0,
+      2,
+      1,
+      3,
+      0,
+      2,
+      0
+    ]
+  ],
+  "cut_ranks": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    2,
+    4,
+    4,
+    4
+  ],
+  "rank_histogram": {
+    "2": 1,
+    "4": 34
+  },
+  "positive_control_AME44": [
+    [
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      1,
+      2
+    ],
+    [
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      2,
+      0,
+      0
+    ]
+  ],
+  "kernel_checks": "passed",
+  "seconds": 2.9465949535369873,
+  "solved": false,
+  "limitation": "Finite ansatz search. Failure is not nonexistence. A candidate still requires state-level and Lean proof."
+}

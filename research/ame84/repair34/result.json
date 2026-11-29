@@ -1,0 +1,475 @@
+{
+  "bad_cut": {
+    "A": [
+      1,
+      5,
+      6,
+      7
+    ],
+    "B": [
+      2,
+      3,
+      4,
+      8
+    ],
+    "cross_matrix": [
+      [
+        2,
+        3,
+        3,
+        1
+      ],
+      [
+        1,
+        2,
+        2,
+        3
+      ],
+      [
+        0,
+        2,
+        3,
+        0
+      ],
+      [
+        3,
+        3,
+        2,
+        2
+      ]
+    ],
+    "rank": 2,
+    "right_kernel": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        3,
+        1
+      ],
+      [
+        0,
+        2,
+        1,
+        2
+      ],
+      [
+        0,
+        3,
+        2,
+        3
+      ],
+      [
+        1,
+        0,
+        0,
+        2
+      ],
+      [
+        1,
+        1,
+        3,
+        3
+      ],
+      [
+        1,
+        2,
+        1,
+        0
+      ],
+      [
+        1,
+        3,
+        2,
+        1
+      ],
+      [
+        2,
+        0,
+        0,
+        3
+      ],
+      [
+        2,
+        1,
+        3,
+        2
+      ],
+      [
+        2,
+        2,
+        1,
+        1
+      ],
+      [
+        2,
+        3,
+        2,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        1
+      ],
+      [
+        3,
+        1,
+        3,
+        0
+      ],
+      [
+        3,
+        2,
+        1,
+        3
+      ],
+      [
+        3,
+        3,
+        2,
+        2
+      ]
+    ],
+    "left_kernel": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        2
+      ],
+      [
+        0,
+        2,
+        3,
+        3
+      ],
+      [
+        0,
+        3,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        3,
+        3
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        0,
+        0
+      ],
+      [
+        1,
+        3,
+        2,
+        2
+      ],
+      [
+        2,
+        0,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        3,
+        3
+      ],
+      [
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        2,
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        2,
+        2
+      ],
+      [
+        3,
+        1,
+        0,
+        0
+      ],
+      [
+        3,
+        2,
+        1,
+        1
+      ],
+      [
+        3,
+        3,
+        3,
+        3
+      ]
+    ]
+  },
+  "neighborhood": {
+    "1": {
+      "neighbors": 84,
+      "fixed_original_bad_cut": 0,
+      "min_previously_good_cuts_lost": null,
+      "example": null,
+      "histogram": {
+        "bad_rank=3,previous_good_lost=4": 11,
+        "bad_rank=3,previous_good_lost=7": 5,
+        "bad_rank=3,previous_good_lost=5": 23,
+        "bad_rank=3,previous_good_lost=6": 5,
+        "bad_rank=2,previous_good_lost=2": 6,
+        "bad_rank=2,previous_good_lost=3": 7,
+        "bad_rank=2,previous_good_lost=9": 1,
+        "bad_rank=2,previous_good_lost=8": 2,
+        "bad_rank=2,previous_good_lost=7": 10,
+        "bad_rank=2,previous_good_lost=11": 2,
+        "bad_rank=3,previous_good_lost=2": 2,
+        "bad_rank=2,previous_good_lost=4": 5,
+        "bad_rank=2,previous_good_lost=5": 2,
+        "bad_rank=3,previous_good_lost=3": 2,
+        "bad_rank=2,previous_good_lost=6": 1
+      }
+    },
+    "2": {
+      "neighbors": 3402,
+      "fixed_original_bad_cut": 450,
+      "min_previously_good_cuts_lost": 1,
+      "example": {
+        "changes": [
+          {
+            "edge": [
+              1,
+              2
+            ],
+            "old": 2,
+            "new": 3
+          },
+          {
+            "edge": [
+              3,
+              7
+            ],
+            "old": 3,
+            "new": 2
+          }
+        ],
+        "ranks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          2,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "lost_cuts": [
+          {
+            "A": [
+              1,
+              3,
+              4,
+              6
+            ],
+            "B": [
+              2,
+              5,
+              7,
+              8
+            ],
+            "rank": 2
+          }
+        ],
+        "loss_numerator": 15,
+        "matrix": [
+          [
+            0,
+            3,
+            3,
+            3,
+            2,
+            0,
+            2,
+            1
+          ],
+          [
+            3,
+            0,
+            1,
+            3,
+            1,
+            0,
+            3,
+            0
+          ],
+          [
+            3,
+            1,
+            0,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            3,
+            3,
+            1,
+            0,
+            2,
+            3,
+            2,
+            1
+          ],
+          [
+            2,
+            1,
+            2,
+            2,
+            0,
+            1,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            2,
+            3,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            2,
+            3,
+            2,
+            2,
+            0,
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            2,
+            1,
+            3,
+            0,
+            2,
+            0
+          ]
+        ]
+      },
+      "histogram": {
+        "bad_rank=3,previous_good_lost=7": 392,
+        "bad_rank=3,previous_good_lost=10": 176,
+        "bad_rank=3,previous_good_lost=5": 337,
+        "bad_rank=3,previous_good_lost=9": 221,
+        "bad_rank=3,previous_good_lost=6": 444,
+        "bad_rank=3,previous_good_lost=11": 125,
+        "bad_rank=3,previous_good_lost=8": 330,
+        "bad_rank=3,previous_good_lost=13": 33,
+        "bad_rank=3,previous_good_lost=4": 165,
+        "bad_rank=3,previous_good_lost=14": 11,
+        "bad_rank=3,previous_good_lost=12": 60,
+        "bad_rank=4,previous_good_lost=6": 84,
+        "bad_rank=4,previous_good_lost=5": 43,
+        "bad_rank=4,previous_good_lost=8": 74,
+        "bad_rank=4,previous_good_lost=7": 108,
+        "bad_rank=4,previous_good_lost=11": 19,
+        "bad_rank=4,previous_good_lost=9": 47,
+        "bad_rank=4,previous_good_lost=4": 13,
+        "bad_rank=4,previous_good_lost=10": 37,
+        "bad_rank=4,previous_good_lost=13": 6,
+        "bad_rank=4,previous_good_lost=1": 1,
+        "bad_rank=4,previous_good_lost=12": 16,
+        "bad_rank=2,previous_good_lost=5": 34,
+        "bad_rank=2,previous_good_lost=12": 25,
+        "bad_rank=2,previous_good_lost=7": 60,
+        "bad_rank=3,previous_good_lost=3": 28,
+        "bad_rank=3,previous_good_lost=2": 6,
+        "bad_rank=2,previous_good_lost=3": 50,
+        "bad_rank=2,previous_good_lost=10": 70,
+        "bad_rank=2,previous_good_lost=9": 49,
+        "bad_rank=2,previous_good_lost=4": 52,
+        "bad_rank=2,previous_good_lost=11": 33,
+        "bad_rank=2,previous_good_lost=8": 82,
+        "bad_rank=2,previous_good_lost=6": 59,
+        "bad_rank=2,previous_good_lost=14": 21,
+        "bad_rank=2,previous_good_lost=16": 11,
+        "bad_rank=2,previous_good_lost=15": 12,
+        "bad_rank=2,previous_good_lost=2": 17,
+        "bad_rank=2,previous_good_lost=13": 34,
+        "bad_rank=2,previous_good_lost=0": 6,
+        "bad_rank=2,previous_good_lost=1": 1,
+        "bad_rank=2,previous_good_lost=18": 2,
+        "bad_rank=2,previous_good_lost=17": 3,
+        "bad_rank=4,previous_good_lost=3": 2,
+        "bad_rank=3,previous_good_lost=15": 2,
+        "bad_rank=2,previous_good_lost=22": 1
+      }
+    }
+  },
+  "scope": "Exact radius-1 and radius-2 GF4 edge edits around this single candidate; not a general state no-go"
+}

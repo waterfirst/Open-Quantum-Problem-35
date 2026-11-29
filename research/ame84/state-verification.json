@@ -1,0 +1,26 @@
+{
+  "normalization_squared": 1.0,
+  "passed": 34,
+  "total": 35,
+  "failed": [
+    {
+      "A": [
+        1,
+        5,
+        6,
+        7
+      ],
+      "B": [
+        2,
+        3,
+        4,
+        8
+      ],
+      "purity_numerator": 268435456,
+      "purity_denominator": 4294967296,
+      "purity": 0.0625
+    }
+  ],
+  "method": "Exact integer partial traces of 65536 signed amplitudes; amplitudes are signs/256",
+  "is_AME": false
+}

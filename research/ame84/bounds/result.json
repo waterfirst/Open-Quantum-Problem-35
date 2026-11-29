@@ -1,0 +1,136 @@
+{
+  "method": "Exact elimination of fixed AME purity constraints; no floating-point LP solver needed",
+  "scope": "Shor-Laflamme positivity, rank-one MacWilliams, all subset shadow inequalities for M=N=rho only",
+  "results": [
+    {
+      "n": 8,
+      "q": 4,
+      "A": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "840",
+        "4620",
+        "21000",
+        "39075"
+      ],
+      "shadow_per_fixed_T_size": [
+        "1475/128",
+        "0",
+        "555/128",
+        "0",
+        "195/128",
+        "0",
+        "75/128",
+        "0",
+        "3/128"
+      ],
+      "macwilliams_exact": true,
+      "nonnegative_A": true,
+      "nonnegative_shadow": true,
+      "conclusion": "necessary constraints feasible; existence undecided"
+    },
+    {
+      "n": 4,
+      "q": 2,
+      "A": [
+        "1",
+        "0",
+        "0",
+        "12",
+        "3"
+      ],
+      "shadow_per_fixed_T_size": [
+        "15/2",
+        "0",
+        "3/2",
+        "0",
+        "-1/2"
+      ],
+      "macwilliams_exact": true,
+      "nonnegative_A": true,
+      "nonnegative_shadow": false,
+      "conclusion": "necessary constraint violated"
+    },
+    {
+      "n": 4,
+      "q": 3,
+      "A": [
+        "1",
+        "0",
+        "0",
+        "32",
+        "48"
+      ],
+      "shadow_per_fixed_T_size": [
+        "16/3",
+        "0",
+        "16/9",
+        "0",
+        "0"
+      ],
+      "macwilliams_exact": true,
+      "nonnegative_A": true,
+      "nonnegative_shadow": true,
+      "conclusion": "necessary constraints feasible; existence undecided"
+    },
+    {
+      "n": 6,
+      "q": 2,
+      "A": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "45",
+        "0",
+        "18"
+      ],
+      "shadow_per_fixed_T_size": [
+        "18",
+        "0",
+        "3",
+        "0",
+        "0",
+        "0",
+        "1"
+      ],
+      "macwilliams_exact": true,
+      "nonnegative_A": true,
+      "nonnegative_shadow": true,
+      "conclusion": "necessary constraints feasible; existence undecided"
+    },
+    {
+      "n": 8,
+      "q": 3,
+      "A": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "448",
+        "896",
+        "2688",
+        "2528"
+      ],
+      "shadow_per_fixed_T_size": [
+        "1504/81",
+        "0",
+        "416/81",
+        "0",
+        "32/27",
+        "0",
+        "32/81",
+        "0",
+        "-32/81"
+      ],
+      "macwilliams_exact": true,
+      "nonnegative_A": true,
+      "nonnegative_shadow": false,
+      "conclusion": "necessary constraint violated"
+    }
+  ]
+}
