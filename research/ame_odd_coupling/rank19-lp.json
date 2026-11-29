@@ -1,0 +1,37 @@
+{
+  "n": 19,
+  "excluded": {
+    "rank": 18,
+    "feasible": false,
+    "multipliers": {
+      "shadow1": 2142,
+      "rank1": 8874,
+      "shadow2": 1003,
+      "rank2": 5321,
+      "shadow3": 867,
+      "rank3": 2529,
+      "shadow4": 867,
+      "rank4": 2769,
+      "shadow5": 493,
+      "rank5": 783,
+      "complement14": 4096
+    },
+    "contradiction": -21168128
+  },
+  "first_feasible": {
+    "rank": 19,
+    "feasible": true,
+    "enumerators": [
+      "43824/29",
+      "1710/29",
+      "132612/29",
+      "1440/29",
+      "338688/29",
+      "5580/29",
+      "231471/29",
+      "720/29",
+      "43904/29",
+      "4770/551"
+    ]
+  }
+}

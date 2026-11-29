@@ -1,0 +1,77 @@
+{
+  "observable": "mean of 64*Tr(rho_A^2)-1 over 1716 six-site subsets",
+  "trials": [
+    {
+      "normal": 1,
+      "seed": 130010,
+      "rank": 13,
+      "initial": 0.03845551461992916,
+      "iterations": 321,
+      "final": 0.0017526156262258731,
+      "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+    },
+    {
+      "normal": 1,
+      "seed": 130011,
+      "rank": 13,
+      "initial": 0.036497301454047185,
+      "iterations": 400,
+      "final": 0.0014599446479376713,
+      "status": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+    },
+    {
+      "normal": 2,
+      "seed": 130020,
+      "rank": 13,
+      "initial": 0.036844585050040214,
+      "iterations": 307,
+      "final": 0.0015357570507090758,
+      "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+    },
+    {
+      "normal": 2,
+      "seed": 130021,
+      "rank": 13,
+      "initial": 0.036439394774604936,
+      "iterations": 400,
+      "final": 0.002276920482460156,
+      "status": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+    },
+    {
+      "normal": 4,
+      "seed": 130040,
+      "rank": 13,
+      "initial": 0.03852691031525081,
+      "iterations": 400,
+      "final": 0.0016612637262445145,
+      "status": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+    },
+    {
+      "normal": 4,
+      "seed": 130041,
+      "rank": 13,
+      "initial": 0.03859352937272031,
+      "iterations": 355,
+      "final": 0.0016375970616528638,
+      "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+    },
+    {
+      "normal": 8,
+      "seed": 130080,
+      "rank": 13,
+      "initial": 0.03707196595251475,
+      "iterations": 400,
+      "final": 0.0016050177193737349,
+      "status": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+    },
+    {
+      "normal": 8,
+      "seed": 130081,
+      "rank": 13,
+      "initial": 0.03517291613754052,
+      "iterations": 330,
+      "final": 0.001949701583433687,
+      "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+    }
+  ]
+}

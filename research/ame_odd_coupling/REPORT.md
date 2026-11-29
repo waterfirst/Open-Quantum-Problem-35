@@ -12,6 +12,12 @@ $$
 $$
 The full Lean target is an equality identifying $S$ on every input, including pairs outside this family. For instance $(2,2)$ already belongs to $S$ via the Bell state. An exact construction at $(19,262)$ and a restricted exclusion at $(8,4)$ leave that equality unresolved. [Upstream Lean statement](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/OpenQuantumProblems/%C2%AB35%C2%BB/)
 
+## How far 128 is from the rank lower bound
+
+Let μ₁₉ be the minimum rank of any nine-uniform density matrix on 19 qubits. Applying the arbitrary-spectrum LP in Appendix F.2 gives **19 ≤ μ₁₉ ≤ 128**. The explicit mixture below has rank 128 and supplies the upper bound. Optimality remains open. At proposed rank 18, eleven nonnegative integer multiples of primitive inequality rows sum to the constant −21,168,128. Every variable coefficient cancels. At rank 19 all inequalities have an exact rational feasible enumerator. It does not supply a density matrix. Monotonicity in the rank bound makes 19 the strongest lower bound from these inequalities. The optimal number of branches in this coupling could lie anywhere consistent with these bounds. For a stabilizer projector its rank must also be a power of two.
+
+The LP search reproduced the published boundaries at N = 9, 13, 15 and 17. The standalone checker rebuilds the N = 19 transforms by polynomial multiplication and verifies both certificates using standard-library fractions. Run `python3 verify_rank19.py` in this directory. The Lean result in this report covers the finite-field partial-trace counting identity. The rank certificates have an independent rational-arithmetic check. [LP code](rank_bound.py) · [Certificates](rank19-lp.json) · [Independent checker](verify_rank19.py) · [Pandya, Appendix F](https://arxiv.org/html/2611.17216v2#A6)
+
 ## Qubit branches
 
 Use the 12 independent commuting binary Pauli generators of the length-18 code in equation (13) of the preprint and append an identity at site 19. In the certificate, bit $i$ encodes $X_i$ and bit $32+i$ encodes $Z_i$, starting at $i=0$. Use the Hermitian single-site representative $Y$ for a site carrying both bits and choose the positive sign for each listed generator. Their simultaneous $+1$ projector $P$ has rank $2^{19-12}=128$. Exact enumeration of the group gives the following distribution by the number of occupied sites.
