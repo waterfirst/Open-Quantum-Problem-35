@@ -87,6 +87,16 @@ GF(4) 선형 OA1024와 이진 이차 부호족의 세 지지집합 유형을 전
 
 오비탈·스핀 표현에서 정확한 AME는 전체 스핀을 최소 세 값에 걸쳐 가져야 하고 $1/8\le p(S=2)\le3/4$여야 한다. 공개 후보는 이미 $p(S=2)=25/64$이고 두 스핀 모멘트도 정확히 6과 57이다. 따라서 스핀만으로는 이 후보를 정답과 구별할 수 없다. 수치 후보에는 모멘트 편차로 정한 손실 하한을 쓰고, 마지막 판정은 35개 분할의 대각·비대각 오차를 함께 계산해 내렸다. [정확한 스핀 분포](research/ame84/erasure_subspaces/spin-moments.json)
 
+### 여러 7입자 상태를 동시에 바꾼 경우
+
+네 원래 그래프 레이블 각각에 짝을 독립적으로 골랐다. 원래 네 레이블 밖의 짝을 섞을 때 두 성분의 크기를 같게 두고, 상대 위상과 네 상태의 가중치를 자유롭게 허용했다. 가능한 짝 선택 $2^{56}$개를 모두 포함하는 이 계열의 최저 손실은 정확히 $3/35$다. 이전 1247 복구를 포함하는 16개 레이블 공간 2,047개에서는 **모든 복소 진폭**을 허용해도 최솟값이 같다. 그중 1,003개는 유리수 인증서를 정수 연산으로 검산했다. [증명과 탐색 범위](research/ame84/affine_eight/REPORT.md) · [인증서](research/ame84/affine_eight/rank-four-lp.json)
+
+다른 순환 그래프에서 네 상태 사이의 여섯 쌍 모두에 대해 35개 세 입자 부분계의 간섭을 정확히 없앴다. 이번 후보에서는 1247이 복구되고 1236, 1468, 1567의 랭크가 각각 128이라 손실은 다시 $3/35$다. 같은 부등식을 지지집합 제한 없이 적용하면 손실 0인 유리수 모멘트 해가 있다. 실제 순수 상태가 이 모멘트를 실현하는지는 열려 있다. [상태 벡터](research/ame84/affine_eight/circulant-optimum.npz) · [분할별 결과](research/ame84/affine_eight/results.json) · [유리수 검산](research/ame84/affine_eight/unrestricted_relaxation.py)
+
+### 다른 입자 수에서 얻은 존재 규칙
+
+19개 입자에서는 **홀수 소수 거듭제곱 $q\ge128$마다 AME$(19,2q)$**를 구성할 수 있다. 첫 예는 $q=131$인 AME(19,262)다. 공개된 18자리 부호에 한 큐비트를 붙여 얻은 128개 기저 상태를 유한체 다항식과 짝지었다. 19개 중 어느 9개를 골라도 나머지 10개의 값이 다항식을 결정해 서로 다른 항의 간섭이 사라진다. $q=131$의 92,378개 선택을 모두 확인했다. 이는 기존 부호와 결합 정리에서 유도한 결과이며, 이 매개변수의 문헌상 최초성은 확인하지 않았다. 8입자에서는 두 큐비트 층 중 한 층이 모든 4입자 간섭을 없앤다는 가정이 256차원에 277개의 직교 벡터를 요구한다. 이 방식의 실패는 AME(8,4)의 일반 비존재를 뜻하지 않는다. [구성과 증명](research/ame_odd_coupling/REPORT.md) · [선행 논문](https://arxiv.org/html/2611.17216v1)
+
 ### 왜 3/35 미만이 어려운가
 
 입자 (1,5), (2,6), (3,7), (4,8)을 각각 최대 얽힘 쌍으로 준비해 보자. **{1,2,3,4}**를 고르면 각 쌍의 반쪽만 모이므로 그 네 입자는 완전히 혼합된다. 그런데 **{1,2,5,6}**을 고르면 얽힘 쌍 두 개를 통째로 가져온다. 이 네 입자의 상태는 순수하고 바깥의 네 입자와 얽혀 있지 않다. 실제 AME에서는 이 두 선택을 포함한 **35개 선택 모두**에서 최대 혼합을 달성해야 한다. 모든 분할이 같은 65,536개의 복소 진폭을 서로 다르게 배열해 사용하기 때문에, 한 분할에 맞춰 바꾼 위상은 다른 분할에도 영향을 준다.
@@ -266,6 +276,16 @@ Conditioning the published candidate on site 1 in the computational basis gives 
 We also tested 4,193,280 settings that change the four-dimensional subspace itself. Their exact minimum was $3/35$. The best setting that cut the number of exceptional cross blocks from 12 to four reduced the penalty on 1247 from 3 to 1. Four other cuts gained a penalty of 1 each, giving an overall loss of $5/35$. Across two graphs, 72 continuous subspace searches and 27 additional runs prioritizing 1247 likewise gave no verified strict improvement. [Discrete settings and integer checks](research/ame84/erasure_subspaces/paired-labels.json) · [Continuous optimization logs](research/ame84/erasure_subspaces/search.json)
 
 In the orbital–spin encoding an exact AME needs weight in at least three total-spin sectors, with $1/8\le p(S=2)\le3/4$. The published candidate already has $p(S=2)=25/64$ and spin moments exactly 6 and 57. These moments cannot distinguish it from a solution. For numerical candidates we used a loss lower bound based on moment deviations and evaluated both diagonal and off-diagonal errors on all 35 cuts for the final test. [Exact spin distribution](research/ame84/erasure_subspaces/spin-moments.json)
+
+### Changing several seven-site states together
+
+We allowed each original graph label an independently chosen partner. The two components of each external pair have equal magnitudes, while the relative phases and four sheet probabilities are arbitrary. The minimum over this family, covering all $2^{56}$ ordered partner choices, is exactly $3/35$. The same minimum holds for **all complex amplitudes** on each of the 2,047 sixteen-label spaces extending the earlier 1247 repair. For 1,003 spaces we verified rational certificates using integer arithmetic. [Proofs and domains](research/ame84/affine_eight/REPORT.md) · [Certificates](research/ame84/affine_eight/rank-four-lp.json)
+
+A different circulant graph cancels the interference for all six sheet pairs on all 35 three-site subsets. It repairs 1247, while 1236, 1468 and 1567 each have rank 128, again giving loss $3/35$. Applying the same inequalities without a support restriction admits an exact rational moment assignment with zero loss. Whether a pure state realizes those moments remains open. [State vector](research/ame84/affine_eight/circulant-optimum.npz) · [Cut scores](research/ame84/affine_eight/results.json) · [Rational check](research/ame84/affine_eight/unrestricted_relaxation.py)
+
+### An existence rule at another party count
+
+At nineteen parties we obtain **AME$(19,2q)$ for every odd prime power $q\ge128$**. The first example is AME(19,262) at $q=131$. Appending a qubit to a published length-18 code gives 128 basis states, which we pair with finite-field polynomials. For any nine parties, the ten complementary evaluations determine the polynomial, eliminating the cross terms. We checked all 92,378 nine-site choices at $q=131$. This deduction uses a published code and coupling theorem. Historical priority for the parameter pair is unverified. At eight parties, making one qubit layer cancel every four-site transition would require 277 orthogonal vectors in dimension 256. This excludes that construction and leaves the unrestricted AME(8,4) question open. [Construction and proof](research/ame_odd_coupling/REPORT.md) · [Prior work](https://arxiv.org/html/2611.17216v1)
 
 ### Why it is hard to go below 3/35
 
