@@ -70,3 +70,15 @@ python3 "$oa/phase_recombination/curvature.py" "$oa" "$out"
 정확한 AME 텐서는 양자 비밀분산과 홀로그래픽 오류정정 모형의 구성 요소로 쓰인다. 여기서 확인한 것은 한 후보의 정확한 스펙트럼과 제한된 후보족의 배제 결과다. AME(8,4)의 존재성, 최적 손실의 전역 하한, 실제 장치의 오류정정 성능은 이 계산으로 결정되지 않는다. [Helwig & Cui, AME states](https://arxiv.org/abs/1306.2536) · [Pastawski 외, holographic quantum error-correcting codes](https://arxiv.org/abs/1503.06237)
 
 연구 기록과 검산 코드는 AI의 도움을 받아 작성했다. 단계별 보고서는 각 실험을 마친 당시의 기록이다.
+
+## 이축 질서 변수와 두 입자 회로
+
+이축 액정에서 착안해 34개 정상 분할의 오차와 결함 분할의 오차를 따로 추적했다. 원래 후보에서 정상 분할의 **축약행렬 34개를 동시에 보존하는 접방향은 120개**이며 모두 국소 기저 회전이다. 두 개의 비가환 Pauli 결합을 유한한 각도로 적용하는 경우도 검사했다. 결함 분할을 가로지르고 한 입자에서 겹치는 두 결합의 순서 있는 **2,592,000쌍**에서, 임의의 두 연속 각도를 허용한 최저 손실은 **3/35**였다. [계산과 증명](research/ame84/BIAXIAL.md) · [정수 열거 결과](research/ame84/biaxial-pairs.json)
+
+더 넓은 탐색은 5개 층의 일반 2입자 유니터리 게이트 20개를 사용한다. 유한 깊이의 이 회로는 전체 상태 공간의 일부를 매개화한다. PyTorch가 설치된 환경에서 아래 명령으로 실행할 수 있다. 기본값은 기존 그래프에서 시작하는 8회, 곱상태에서 시작하는 4회다. 매회 Adam 800단계와 L-BFGS 최대 250회 반복을 사용한다. 낮아진 후보의 점수는 전체 35개 분할의 특이값으로 재검산한다. 실행 결과는 새 출력 폴더에 저장한다. [회로 코드](research/ame84/search_ame84_unitary_circuit.py)
+
+```sh
+python3 research/ame84/search_ame84_unitary_circuit.py --output-dir /path/to/new-run
+```
+
+작은 대조 실험에서는 알려진 AME(4,3)와 AME(6,2)에 두 입자 회전을 가해 일부러 얽힘을 흐트러뜨린 뒤 한 게이트를 다시 최적화했다. 두 경우 모두 복구 손실이 $10^{-13}$ 아래였다. 이 대조 실험은 알려진 상태의 근방에서 최적화와 손실 계산을 검사한다. [대조 실험 코드](research/ame84/unitary_controls.py) · [실측값](research/ame84/unitary-controls.json)

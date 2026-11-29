@@ -1,0 +1,442 @@
+{
+  "sites_1_based": [
+    [
+      1,
+      5
+    ],
+    [
+      2,
+      5
+    ]
+  ],
+  "pauli_masks": [
+    [
+      16512,
+      32768
+    ],
+    [
+      4096,
+      128
+    ]
+  ],
+  "grid_size": 50,
+  "best_loss": "3/35",
+  "best_both_active": {
+    "order": 0,
+    "t1": "-1/2",
+    "t2": "-1/2",
+    "loss": "4499/21875",
+    "bad_penalty": "787/625",
+    "ideal_cuts": 22
+  },
+  "best_bad_cut": {
+    "order": 0,
+    "t1": "-1",
+    "t2": "-1",
+    "loss": "11/35",
+    "bad_penalty": "1",
+    "ideal_cuts": 24
+  },
+  "observations": [
+    {
+      "order": 0,
+      "t1": "-1",
+      "t2": "-1",
+      "loss": "11/35",
+      "bad_penalty": "1",
+      "ideal_cuts": 24
+    },
+    {
+      "order": 0,
+      "t1": "-1",
+      "t2": "-1/2",
+      "loss": "221/875",
+      "bad_penalty": "1",
+      "ideal_cuts": 24
+    },
+    {
+      "order": 0,
+      "t1": "-1",
+      "t2": "0",
+      "loss": "1/7",
+      "bad_penalty": "1",
+      "ideal_cuts": 30
+    },
+    {
+      "order": 0,
+      "t1": "-1",
+      "t2": "1/2",
+      "loss": "221/875",
+      "bad_penalty": "1",
+      "ideal_cuts": 24
+    },
+    {
+      "order": 0,
+      "t1": "-1",
+      "t2": "1",
+      "loss": "11/35",
+      "bad_penalty": "1",
+      "ideal_cuts": 24
+    },
+    {
+      "order": 0,
+      "t1": "-1/2",
+      "t2": "-1",
+      "loss": "221/875",
+      "bad_penalty": "1",
+      "ideal_cuts": 22
+    },
+    {
+      "order": 0,
+      "t1": "-1/2",
+      "t2": "-1/2",
+      "loss": "4499/21875",
+      "bad_penalty": "787/625",
+      "ideal_cuts": 22
+    },
+    {
+      "order": 0,
+      "t1": "-1/2",
+      "t2": "0",
+      "loss": "107/875",
+      "bad_penalty": "43/25",
+      "ideal_cuts": 30
+    },
+    {
+      "order": 0,
+      "t1": "-1/2",
+      "t2": "1/2",
+      "loss": "4499/21875",
+      "bad_penalty": "787/625",
+      "ideal_cuts": 22
+    },
+    {
+      "order": 0,
+      "t1": "-1/2",
+      "t2": "1",
+      "loss": "221/875",
+      "bad_penalty": "1",
+      "ideal_cuts": 22
+    },
+    {
+      "order": 0,
+      "t1": "0",
+      "t2": "-1",
+      "loss": "1/7",
+      "bad_penalty": "1",
+      "ideal_cuts": 30
+    },
+    {
+      "order": 0,
+      "t1": "0",
+      "t2": "-1/2",
+      "loss": "107/875",
+      "bad_penalty": "43/25",
+      "ideal_cuts": 30
+    },
+    {
+      "order": 0,
+      "t1": "0",
+      "t2": "0",
+      "loss": "3/35",
+      "bad_penalty": "3",
+      "ideal_cuts": 34
+    },
+    {
+      "order": 0,
+      "t1": "0",
+      "t2": "1/2",
+      "loss": "107/875",
+      "bad_penalty": "43/25",
+      "ideal_cuts": 30
+    },
+    {
+      "order": 0,
+      "t1": "0",
+      "t2": "1",
+      "loss": "1/7",
+      "bad_penalty": "1",
+      "ideal_cuts": 30
+    },
+    {
+      "order": 0,
+      "t1": "1/2",
+      "t2": "-1",
+      "loss": "221/875",
+      "bad_penalty": "1",
+      "ideal_cuts": 22
+    },
+    {
+      "order": 0,
+      "t1": "1/2",
+      "t2": "-1/2",
+      "loss": "4499/21875",
+      "bad_penalty": "787/625",
+      "ideal_cuts": 22
+    },
+    {
+      "order": 0,
+      "t1": "1/2",
+      "t2": "0",
+      "loss": "107/875",
+      "bad_penalty": "43/25",
+      "ideal_cuts": 30
+    },
+    {
+      "order": 0,
+      "t1": "1/2",
+      "t2": "1/2",
+      "loss": "4499/21875",
+      "bad_penalty": "787/625",
+      "ideal_cuts": 22
+    },
+    {
+      "order": 0,
+      "t1": "1/2",
+      "t2": "1",
+      "loss": "221/875",
+      "bad_penalty": "1",
+      "ideal_cuts": 22
+    },
+    {
+      "order": 0,
+      "t1": "1",
+      "t2": "-1",
+      "loss": "11/35",
+      "bad_penalty": "1",
+      "ideal_cuts": 24
+    },
+    {
+      "order": 0,
+      "t1": "1",
+      "t2": "-1/2",
+      "loss": "221/875",
+      "bad_penalty": "1",
+      "ideal_cuts": 24
+    },
+    {
+      "order": 0,
+      "t1": "1",
+      "t2": "0",
+      "loss": "1/7",
+      "bad_penalty": "1",
+      "ideal_cuts": 30
+    },
+    {
+      "order": 0,
+      "t1": "1",
+      "t2": "1/2",
+      "loss": "221/875",
+      "bad_penalty": "1",
+      "ideal_cuts": 24
+    },
+    {
+      "order": 0,
+      "t1": "1",
+      "t2": "1",
+      "loss": "11/35",
+      "bad_penalty": "1",
+      "ideal_cuts": 24
+    },
+    {
+      "order": 1,
+      "t1": "-1",
+      "t2": "-1",
+      "loss": "13/35",
+      "bad_penalty": "1",
+      "ideal_cuts": 22
+    },
+    {
+      "order": 1,
+      "t1": "-1",
+      "t2": "-1/2",
+      "loss": "253/875",
+      "bad_penalty": "1",
+      "ideal_cuts": 22
+    },
+    {
+      "order": 1,
+      "t1": "-1",
+      "t2": "0",
+      "loss": "1/7",
+      "bad_penalty": "1",
+      "ideal_cuts": 30
+    },
+    {
+      "order": 1,
+      "t1": "-1",
+      "t2": "1/2",
+      "loss": "253/875",
+      "bad_penalty": "1",
+      "ideal_cuts": 22
+    },
+    {
+      "order": 1,
+      "t1": "-1",
+      "t2": "1",
+      "loss": "13/35",
+      "bad_penalty": "1",
+      "ideal_cuts": 22
+    },
+    {
+      "order": 1,
+      "t1": "-1/2",
+      "t2": "-1",
+      "loss": "253/875",
+      "bad_penalty": "1",
+      "ideal_cuts": 21
+    },
+    {
+      "order": 1,
+      "t1": "-1/2",
+      "t2": "-1/2",
+      "loss": "5011/21875",
+      "bad_penalty": "787/625",
+      "ideal_cuts": 21
+    },
+    {
+      "order": 1,
+      "t1": "-1/2",
+      "t2": "0",
+      "loss": "107/875",
+      "bad_penalty": "43/25",
+      "ideal_cuts": 30
+    },
+    {
+      "order": 1,
+      "t1": "-1/2",
+      "t2": "1/2",
+      "loss": "5011/21875",
+      "bad_penalty": "787/625",
+      "ideal_cuts": 21
+    },
+    {
+      "order": 1,
+      "t1": "-1/2",
+      "t2": "1",
+      "loss": "253/875",
+      "bad_penalty": "1",
+      "ideal_cuts": 21
+    },
+    {
+      "order": 1,
+      "t1": "0",
+      "t2": "-1",
+      "loss": "1/7",
+      "bad_penalty": "1",
+      "ideal_cuts": 30
+    },
+    {
+      "order": 1,
+      "t1": "0",
+      "t2": "-1/2",
+      "loss": "107/875",
+      "bad_penalty": "43/25",
+      "ideal_cuts": 30
+    },
+    {
+      "order": 1,
+      "t1": "0",
+      "t2": "0",
+      "loss": "3/35",
+      "bad_penalty": "3",
+      "ideal_cuts": 34
+    },
+    {
+      "order": 1,
+      "t1": "0",
+      "t2": "1/2",
+      "loss": "107/875",
+      "bad_penalty": "43/25",
+      "ideal_cuts": 30
+    },
+    {
+      "order": 1,
+      "t1": "0",
+      "t2": "1",
+      "loss": "1/7",
+      "bad_penalty": "1",
+      "ideal_cuts": 30
+    },
+    {
+      "order": 1,
+      "t1": "1/2",
+      "t2": "-1",
+      "loss": "253/875",
+      "bad_penalty": "1",
+      "ideal_cuts": 21
+    },
+    {
+      "order": 1,
+      "t1": "1/2",
+      "t2": "-1/2",
+      "loss": "5011/21875",
+      "bad_penalty": "787/625",
+      "ideal_cuts": 21
+    },
+    {
+      "order": 1,
+      "t1": "1/2",
+      "t2": "0",
+      "loss": "107/875",
+      "bad_penalty": "43/25",
+      "ideal_cuts": 30
+    },
+    {
+      "order": 1,
+      "t1": "1/2",
+      "t2": "1/2",
+      "loss": "5011/21875",
+      "bad_penalty": "787/625",
+      "ideal_cuts": 21
+    },
+    {
+      "order": 1,
+      "t1": "1/2",
+      "t2": "1",
+      "loss": "253/875",
+      "bad_penalty": "1",
+      "ideal_cuts": 21
+    },
+    {
+      "order": 1,
+      "t1": "1",
+      "t2": "-1",
+      "loss": "13/35",
+      "bad_penalty": "1",
+      "ideal_cuts": 22
+    },
+    {
+      "order": 1,
+      "t1": "1",
+      "t2": "-1/2",
+      "loss": "253/875",
+      "bad_penalty": "1",
+      "ideal_cuts": 22
+    },
+    {
+      "order": 1,
+      "t1": "1",
+      "t2": "0",
+      "loss": "1/7",
+      "bad_penalty": "1",
+      "ideal_cuts": 30
+    },
+    {
+      "order": 1,
+      "t1": "1",
+      "t2": "1/2",
+      "loss": "253/875",
+      "bad_penalty": "1",
+      "ideal_cuts": 22
+    },
+    {
+      "order": 1,
+      "t1": "1",
+      "t2": "1",
+      "loss": "13/35",
+      "bad_penalty": "1",
+      "ideal_cuts": 22
+    }
+  ]
+}

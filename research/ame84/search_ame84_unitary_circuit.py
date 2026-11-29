@@ -34,21 +34,23 @@ def gate_schedule(layers):
 
 def apply_gates(state, schedule, params):
     gates = torch.linalg.matrix_exp(0.5j * (params + params.mH))
+    shape = state.shape
     for (perm, inverse), gate in zip(schedule, gates):
-        matrix = state.permute(perm).reshape(16, -1)
-        state = (gate @ matrix).reshape((4,) * 8).permute(inverse)
+        matrix = state.permute(perm).reshape(gate.shape[0], -1)
+        state = (gate @ matrix).reshape(shape).permute(inverse)
     return state
 
 
-def loss(state, target):
+def loss(state, target, perms=PERMS):
     # Residual form avoids subtracting nearly equal final scalar purities near zero.
     state = state / torch.linalg.vector_norm(state)
     total = torch.zeros((), dtype=torch.float64, device=state.device)
-    for perm in PERMS:
-        matrix = state.permute(perm).reshape(256, 256)
+    dim = target.shape[0]
+    for perm in perms:
+        matrix = state.permute(perm).reshape(dim, dim)
         residual = matrix @ matrix.mH - target
         total = total + torch.view_as_real(residual).square().sum()
-    return total * (256 / len(PERMS))
+    return total * (dim / len(perms))
 
 
 def independent_spectrum(vector):

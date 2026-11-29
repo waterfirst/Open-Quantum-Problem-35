@@ -1,0 +1,16 @@
+{
+  "real_tangent_dimension": 131070,
+  "good_constraint_kernel": 120,
+  "positive_transverse": 130950,
+  "minimum_positive_good_cost": 4,
+  "exact_bad_descent_axes": 73728,
+  "weight": 50,
+  "initial_energy": 9,
+  "minimum_single_axis_energy": "150/17",
+  "sine_squared_parameter": "1/34",
+  "example_mask": 1466,
+  "imaginary_axis": true,
+  "bad_purity": "67/4352",
+  "actual_loss_of_example": "52/595",
+  "original_loss": "3/35"
+}
