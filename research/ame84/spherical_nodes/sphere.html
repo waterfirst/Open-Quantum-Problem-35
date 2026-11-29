@@ -1,0 +1,44 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>구형 공명의 마디면</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f2;color:#183c44;font:16px/1.6 system-ui,sans-serif}main{max-width:860px;margin:2rem auto;padding:0 1.3rem}h1{font-size:clamp(26px,5vw,40px);margin-bottom:.1em}p{margin:.4em 0 1em}section{display:flex;gap:1.2em;align-items:center;flex-wrap:wrap}select,button{padding:.45em .6em;border:1px solid #829995;border-radius:4px;background:white;color:inherit;font:inherit}canvas{display:block;width:100%;height:clamp(280px,60vh,530px);touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.swatch{display:inline-block;width:.8em;height:.8em;margin-right:.25em;border-radius:50%}small{color:#455f60}
+</style><main><h1>구형 공명의 마디면</h1><p>단단한 벽을 가진 구 안에서 음압이 0인 면을 회전해 볼 수 있어.</p>
+<section><label>공명 모드 <select id="mode"><option value="1">쌍극자</option><option value="2">사중극자</option></select></label><label><input type="checkbox" id="tetra" checked> 정사면체 표본</label><button id="home">시점 초기화</button></section>
+<canvas tabindex="0" role="img" aria-label="드래그하거나 방향키로 회전하는 마디 구면과 각도 마디면"></canvas>
+<section><span><i class="swatch" style="background:#13818a"></i>내부 마디 구면</span><span><i class="swatch" style="background:#c06038"></i>각도 마디면</span><span><i class="swatch" style="background:#87949a"></i>공동의 벽</span></section><p id="description" aria-live="polite"></p><small>드래그 또는 방향키로 회전 · 반지름은 공동 반지름 R을 기준으로 표시</small></main>
+<script>
+const cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),mode=document.querySelector('#mode'),tetra=document.querySelector('#tetra');
+let az=-.7,el=.25,last=null;
+const pi=Math.PI;
+function draw(){
+ const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(devicePixelRatio||1,2);
+ cv.width=Math.round(w*d);cv.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);
+ const scale=.42*Math.min(w,h),q=Number(mode.value),r=q === 1 ? 0.7564191228896592 : 0.790605311061438;
+ const pts=p=>{const [x,y,z]=p;const a=x*Math.cos(az)-y*Math.sin(az),b=x*Math.sin(az)+y*Math.cos(az);
+ return [w/2+scale*a,h/2-scale*(z*Math.cos(el)-b*Math.sin(el)),b*Math.cos(el)+z*Math.sin(el)];};
+ const segs=[];
+ function add(p,v,color,width){let a=pts(p),b=pts(v);segs.push([(a[2]+b[2])/2,a,b,color,width]);}
+ function circle(f,a,b,n,color,width){let p=f(a);for(let i=1;i<=n;i++){const v=f(a+(b-a)*i/n);add(p,v,color,width);p=v;}}
+ function xyz(s,t,v){return [s*Math.sin(t)*Math.cos(v),s*Math.sin(t)*Math.sin(v),s*Math.cos(t)];}
+ for(const [s,col] of [[1,'rgba(100,111,117,.24)'],[r,'rgba(9,117,128,.57)']]){
+  for(let j=1;j<12;j++)circle(v=>xyz(s,j*pi/12,v),0,2*pi,72,col,.9);
+  for(let j=0;j<18;j++)circle(t=>xyz(s,t,j*pi/9),0,pi,40,col,.9);
+ }
+ for(const z of q===1?[0]:[-1/Math.sqrt(3),1/Math.sqrt(3)]){
+  const angle=Math.acos(z);
+  for(let i=1;i<=6;i++)circle(v=>xyz(i/6,angle,v),0,2*pi,72,'rgba(191,82,39,.65)',1.05);
+  for(let j=0;j<16;j++)add([0,0,0],xyz(1,angle,j*pi/8),'rgba(191,82,39,.6)',.9);
+ }
+ const verts=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(v=>v.map(x=>x*.88/Math.sqrt(3)));
+ if(tetra.checked)for(let i=0;i<4;i++)for(let j=0;j<i;j++)add(verts[i],verts[j],'rgba(37,55,73,.80)',1.8);
+ segs.sort((a,b)=>a[0]-b[0]);for(const [,a,b,c,l] of segs){ctx.beginPath();ctx.strokeStyle=c;ctx.lineWidth=l;ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();}
+ if(tetra.checked)verts.forEach((v,i)=>{const [x,y]=pts(v);ctx.fillStyle='#293e52';ctx.beginPath();ctx.arc(x,y,4,0,2*pi);ctx.fill();ctx.font='bold 15px sans-serif';ctx.fillText(i,x+7,y-5);});
+ document.querySelector('#description').textContent=q===1?'쌍극자 모드에서는 중심을 지나는 평면과 r = 0.7564 R인 구면에서 음압이 사라져.':'사중극자 모드에서는 이중 원뿔과 r = 0.7906 R인 구면에서 음압이 사라져.';
+}
+function turn(dx,dy){az+=dx;el=Math.max(-1.54,Math.min(1.54,el+dy));draw();}
+cv.onpointerdown=e=>{last=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);};
+cv.onpointermove=e=>{if(last){turn((e.clientX-last[0])*.009,(e.clientY-last[1])*.009);last=[e.clientX,e.clientY];}};
+cv.onpointerup=cv.onpointercancel=()=>last=null;
+cv.onkeydown=e=>{const a={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.12],ArrowDown:[0,-.12]}[e.key];if(a){e.preventDefault();turn(...a);}};
+mode.onchange=tetra.onchange=draw;document.querySelector('#home').onclick=()=>{az=-.7;el=.25;draw();};
+new ResizeObserver(draw).observe(cv);draw();
+</script></html>

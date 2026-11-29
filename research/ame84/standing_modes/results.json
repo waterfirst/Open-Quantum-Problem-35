@@ -1,0 +1,25 @@
+{
+  "planes": 174251,
+  "vert_bases": 5005,
+  "vertex_count": 25,
+  "common_denominator": 2,
+  "all_complex_coefficients_minimum_loss": "3/35",
+  "integer_complex_crosschecks": 12,
+  "exact_quadratic_repairs": 24576,
+  "minimum_loss_within_tested_equal_four_mode_repair": "6/35",
+  "example": {
+    "p": 80,
+    "q": 160,
+    "original_cut": [
+      1,
+      2,
+      4,
+      7
+    ],
+    "perfect_cuts": 33,
+    "penalties": {
+      "1256": 3,
+      "1345": 3
+    }
+  }
+}
