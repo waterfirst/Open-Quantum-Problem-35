@@ -1,0 +1,16 @@
+{
+  "gram_dimension": 65536,
+  "fourier_profiles": 165,
+  "known_moment_profiles": 11,
+  "free_moment_profiles": 4,
+  "rational_completion": {
+    "(2, 2, 2, 2)": "0",
+    "(3, 2, 2, 1)": "0",
+    "(3, 3, 1, 1)": "0",
+    "(3, 3, 2, 0)": "0"
+  },
+  "minimum_eigenvalue": "0",
+  "positive_eigenvalues": 16384,
+  "normalized_trace": "1",
+  "scope": "commuting double transpositions on four copies"
+}

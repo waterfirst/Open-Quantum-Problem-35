@@ -1,0 +1,58 @@
+{
+  "diagonal_forced_nontrivial_walsh_frequencies": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "free_nontrivial_walsh_frequency": 15,
+  "minimum_cosets_for_uniform_marginal_diagonals": 8,
+  "trials_8_cosets": 96,
+  "singleton_exclusions": 96,
+  "first_witness": {
+    "shifts": [
+      8,
+      45,
+      49,
+      150,
+      65,
+      110,
+      82,
+      255
+    ],
+    "cut": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "rows": [
+      0,
+      210
+    ],
+    "shared_column": 238
+  },
+  "minimum_Lee_distance": 6,
+  "four_coordinate_image_sizes": {
+    "256": 56,
+    "128": 14
+  },
+  "coset_count": 256,
+  "translates_normalized_to_contain_original": true,
+  "full_coverage_2_cosets": 0,
+  "full_coverage_3_cosets": 0,
+  "full_coverage_4_cosets": 114688,
+  "flat_uniform_diagonal_4_cosets": 0,
+  "example_4_cosets": null,
+  "number_of_4_coset_sets_tested": 2731135
+}

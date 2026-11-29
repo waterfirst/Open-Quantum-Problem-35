@@ -1,0 +1,173 @@
+[
+  {
+    "orbit_size": 10080,
+    "original": true,
+    "derivative_ranks": [
+      14,
+      17
+    ],
+    "different_masks": [
+      5443,
+      121150
+    ],
+    "complementary_masks": [],
+    "polar_forms_covered": 35184372088832,
+    "lower_bound_numerator": 3,
+    "attained_numerator": 3,
+    "cut_penalties": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "witness_basis_selectors": [
+      0,
+      43372
+    ]
+  },
+  {
+    "orbit_size": 30240,
+    "original": false,
+    "derivative_ranks": [
+      14,
+      17
+    ],
+    "different_masks": [
+      5415,
+      112463
+    ],
+    "complementary_masks": [],
+    "polar_forms_covered": 35184372088832,
+    "lower_bound_numerator": 3,
+    "attained_numerator": 6,
+    "cut_penalties": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "witness_basis_selectors": [
+      0,
+      20374
+    ]
+  },
+  {
+    "orbit_size": 2520,
+    "original": false,
+    "derivative_ranks": [
+      14,
+      17
+    ],
+    "different_masks": [
+      5419,
+      112085
+    ],
+    "complementary_masks": [],
+    "polar_forms_covered": 35184372088832,
+    "lower_bound_numerator": 3,
+    "attained_numerator": 6,
+    "cut_penalties": [
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "witness_basis_selectors": [
+      0,
+      24562
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "scalar_grad_rank": 1,
+  "nonzero_singular_value": 0.09110862335702814,
+  "second_singular_value": 1.2188655106834152e-14,
+  "ambient_bad_grad_norm": 0.0625,
+  "projected_norm": 0.0,
+  "matrix_free_rayleigh": 0.26552193533736973,
+  "relative_operator_error": 4.1079795100176363e-16,
+  "smallest_positive_matrix_jacobian_singular_value": "1/4"
+}

@@ -1,0 +1,10 @@
+'LinearOA.threeOrbitLowerBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LinearOA.noLowMasks._native.native_decide.ax_1_1]
+'LinearOA.safeThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearOA.noLowMasks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LinearOA.noLowMasks._native.native_decide.ax_1_1]
+'LinearOA.attainedNumerator' depends on axioms: [propext]

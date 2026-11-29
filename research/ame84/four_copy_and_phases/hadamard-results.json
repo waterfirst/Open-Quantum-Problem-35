@@ -1,0 +1,61 @@
+{
+  "seed": 20261129,
+  "parameter_count": 512,
+  "exact_cut": [
+    1,
+    2,
+    4,
+    7
+  ],
+  "independent_dense_loss": 0.0857142857145325,
+  "trials": [
+    {
+      "start": 1,
+      "initial": 0.38606103880016107,
+      "loss": 0.34285714310425397,
+      "iterations": 220,
+      "optimizer_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+      "largest_bad_block_gram_error": 4.441434166503682e-16
+    },
+    {
+      "start": 2,
+      "initial": 0.637242216498645,
+      "loss": 0.3428571481519491,
+      "iterations": 220,
+      "optimizer_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+      "largest_bad_block_gram_error": 5.551115123125783e-16
+    },
+    {
+      "start": 3,
+      "initial": 0.72584528994423,
+      "loss": 0.08571428571452916,
+      "iterations": 102,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "largest_bad_block_gram_error": 1.7028447152542779e-15
+    },
+    {
+      "start": 4,
+      "initial": 0.720708396793448,
+      "loss": 0.5285450992670627,
+      "iterations": 220,
+      "optimizer_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+      "largest_bad_block_gram_error": 2.1065000811460206e-15
+    },
+    {
+      "start": 5,
+      "initial": 0.7242618453371009,
+      "loss": 0.5215057942939474,
+      "iterations": 220,
+      "optimizer_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+      "largest_bad_block_gram_error": 1.7667900989825679e-15
+    },
+    {
+      "start": 6,
+      "initial": 0.7324097257534612,
+      "loss": 0.5233047901551294,
+      "iterations": 220,
+      "optimizer_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+      "largest_bad_block_gram_error": 2.3420180361420893e-15
+    }
+  ]
+}
