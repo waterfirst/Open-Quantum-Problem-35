@@ -1,0 +1,256 @@
+{
+  "tested": 24,
+  "fidelity_of_every_repair": "1/4",
+  "best": {
+    "permutation": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "exact_cuts": 31,
+    "loss": "12/35"
+  },
+  "results": [
+    {
+      "permutation": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "exact_cuts": 31,
+      "loss": "12/35"
+    },
+    {
+      "permutation": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "exact_cuts": 20,
+      "loss": "3/7"
+    },
+    {
+      "permutation": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "exact_cuts": 20,
+      "loss": "3/7"
+    },
+    {
+      "permutation": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "exact_cuts": 31,
+      "loss": "12/35"
+    },
+    {
+      "permutation": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "exact_cuts": 28,
+      "loss": "3/5"
+    },
+    {
+      "permutation": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "exact_cuts": 20,
+      "loss": "3/7"
+    },
+    {
+      "permutation": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "exact_cuts": 20,
+      "loss": "3/7"
+    },
+    {
+      "permutation": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "exact_cuts": 31,
+      "loss": "12/35"
+    },
+    {
+      "permutation": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "exact_cuts": 28,
+      "loss": "3/5"
+    },
+    {
+      "permutation": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "exact_cuts": 20,
+      "loss": "3/7"
+    },
+    {
+      "permutation": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "exact_cuts": 20,
+      "loss": "3/7"
+    },
+    {
+      "permutation": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "exact_cuts": 31,
+      "loss": "12/35"
+    },
+    {
+      "permutation": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "exact_cuts": 31,
+      "loss": "12/35"
+    },
+    {
+      "permutation": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "exact_cuts": 20,
+      "loss": "3/7"
+    },
+    {
+      "permutation": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "exact_cuts": 20,
+      "loss": "3/7"
+    },
+    {
+      "permutation": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "exact_cuts": 28,
+      "loss": "3/5"
+    },
+    {
+      "permutation": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "exact_cuts": 31,
+      "loss": "12/35"
+    },
+    {
+      "permutation": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "exact_cuts": 20,
+      "loss": "3/7"
+    },
+    {
+      "permutation": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "exact_cuts": 20,
+      "loss": "3/7"
+    },
+    {
+      "permutation": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "exact_cuts": 28,
+      "loss": "3/5"
+    },
+    {
+      "permutation": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "exact_cuts": 31,
+      "loss": "12/35"
+    },
+    {
+      "permutation": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "exact_cuts": 20,
+      "loss": "3/7"
+    },
+    {
+      "permutation": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "exact_cuts": 20,
+      "loss": "3/7"
+    },
+    {
+      "permutation": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "exact_cuts": 31,
+      "loss": "12/35"
+    }
+  ]
+}

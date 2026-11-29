@@ -4,6 +4,12 @@
 
 **Partial result.** Our AME(8,4) search improved its own exact loss from 8/35 to 3/35. The candidate supplies an upper bound on the minimum loss. Whether the minimum over all pure states is zero remains undetermined by this work. [LeftToSolve problem](https://lefttosolve.com/p/OpenQuantumProblem35.oqp_35) · [English and Korean research note](PROGRESS.md)
 
+## 세 상태를 그림으로 비교하기
+
+![두 작은 AME 상태와 8입자 후보의 분할 및 스펙트럼](figures/ame-spectra.png)
+
+목표 상태가 존재한다면 현재 후보와의 충실도는 최대 1/4다. 한 분할에서 이 한계를 달성하는 부호 배열 24가지를 직접 구성했다. [개념도, 거리 한계의 증명, 수리 실험](figures/README.md)
+
 ## 무엇을 측정했나
 
 각 분할에서 한쪽 네 입자의 축약 밀도행렬을 $\rho_A$라 하자. $\mathcal C$는 1번 입자가 포함된 크기 4의 부분집합 35개다. 순수 상태에서 양쪽의 슈미트 고유값이 같으므로 각 분할을 한 번씩 센다.
