@@ -1,5 +1,7 @@
 """Export small Pauli generators without lossy JavaScript 64-bit integers."""
 import json
+import re
+import sys
 from itertools import combinations
 from pathlib import Path
 
@@ -26,4 +28,28 @@ entries.extend((r["n"], r["generators"]) for r in json.loads((odd/"seed-families
                if r["n"] in (21,23))
 for n,rows in entries:
     data[n] = [[word & (2**32-1), word >> 32] for word in rows]
-(here/"data.js").write_text("const generators = "+json.dumps(data, indent=1)+";\n")
+sys.path.insert(0, str(research / "ame84/dirac"))
+from phase_spectrum import classify
+
+def read_gates(n):
+    gates = []
+    for line in (odd / f"seed{n}.qasm").read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith(("//", "OPENQASM", "include", "qreg")):
+            continue
+        match = re.fullmatch(r"(h|s|cx) q\[(\d+)\](?:, q\[(\d+)\])?;", line)
+        if match is None:
+            raise ValueError(f"Unsupported circuit instruction: {line}")
+        op, first, second = match.groups()
+        assert (op == "cx") == (second is not None)
+        gates.append([op, int(first)] + ([int(second)] if second is not None else []))
+    return gates
+
+phase = classify()
+classes = ["flat", "out", "in", "split"]
+codes = "".join(str(classes.index(phase[m])) for m in range(256))
+circuits = {n: read_gates(n) for n in (19,21,23)}
+(here/"data.js").write_text(
+    "const generators = "+json.dumps(data, indent=1)+";\n"
+    + "const phaseClasses = "+json.dumps(codes)+";\n"
+    + "const seedGates = "+json.dumps(circuits, separators=(",",":"))+";\n")

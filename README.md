@@ -12,7 +12,7 @@
 
 ### 8입자에서 출발해 19·21·23입자로
 
-[얽힘 시뮬레이터 열기](https://waterfirst.github.io/Open-Quantum-Problem-35/simulator/?lang=ko). 8입자를 고르고 **1247**을 누르면 그래프 후보는 256차원 중 64차원을 차지한다. 같은 분할에서 **디랙 구성**으로 바꾸면 256차원을 모두 채운다. **1456**을 누르면 그 수리의 비용이 보인다. 19·21·23입자 탭에서는 보는 입자를 바꾸며 큐비트 혼합상태의 랭크·순도·엔트로피를 계산하고, 결합 정리가 보장하는 전체 AME의 스펙트럼과 비교할 수 있다.
+[얽힘 시뮬레이터 열기](https://waterfirst.github.io/Open-Quantum-Problem-35/simulator/?lang=ko). 8입자를 고르고 **1247**을 누르면 그래프 후보는 256차원 중 64차원을 차지한다. 같은 분할에서 **디랙 구성**으로 바꾸면 256차원을 모두 채운다. **1456**을 누르면 그 수리의 비용이 보인다. **재생**을 누르면 0°부터 180°까지 분할 손실이 어떻게 변하는지 볼 수 있다. 90°에서는 11개 분할만 최대혼합이며 평균 손실은 정확히 18/35다. [각도별 스펙트럼 증명](research/ame84/dirac/PHASE_PATH.md). 19·21·23입자 탭에서는 QASM 게이트를 한 단계씩 재생하거나 보는 입자를 바꾸며 큐비트 혼합상태의 랭크·순도·엔트로피를 계산하고, 결합 정리가 보장하는 전체 AME의 스펙트럼과 비교할 수 있다.
 
 **최낙초(Nakcho Choi)가 연구 질문과 탐색 방향을 정했다.** 기하학적 접근, 구면 위의 정사면체, 오비탈과 스핀, 이축 네마틱 액정의 정렬, 디랙 행렬의 반교환 관계를 이 문제에 적용해 보자고 제안하고 각 실험을 지시했다. AI가 그 지시를 부호·행렬·목적함수로 옮기고 탐색 코드, 검산과 시각화를 작성했다. 예를 들어 액정에서 착안한 질문은 한 분할의 수리량과 다른 34개 분할의 손실을 따로 재는 계산이 됐다. 기하학적 분석에서는 34개를 동시에 보존하는 국소 변형을 조사했다. 최낙초는 19입자에서 얻은 방법이 다른 입자 수에도 통하는지 후속 검토를 요청하고, 어떤 결과를 연구 기록에 남기고 저자에게 공유할지 결정했다. [기하학적 분석](research/ame84/finite_geometry/REPORT.md) · [액정에서 착안한 실험](research/ame84/BIAXIAL.md) · [디랙 행렬 검산](research/ame84/dirac/tie.py)
 
@@ -212,7 +212,7 @@ RTX 5060 Laptop GPU에서 기본 설정의 12회를 모두 마쳤다. 유한 회
 
 ### From the eight-party search to three odd-party families
 
-[Open the interactive simulator](https://waterfirst.github.io/Open-Quantum-Problem-35/simulator/?lang=en). On eight parties, compare the graph and Dirac constructions on cuts 1247 and 1456 to see the defect move. On 19, 21 and 23 parties, select a subset to compute its seed spectrum and compare it with the spectrum guaranteed by the AME construction.
+[Open the interactive simulator](https://waterfirst.github.io/Open-Quantum-Problem-35/simulator/?lang=en). On eight parties, compare the graph and Dirac constructions on cuts 1247 and 1456 to see the defect move. Press **Play** to follow the continuous phase path. At 90° only 11 cuts remain maximally mixed and the mean loss is exactly 18/35. [All-angle calculation](research/ame84/dirac/PHASE_PATH.md). On 19, 21 and 23 parties, step through the QASM circuit or select a subset to compute its seed spectrum and compare it with the spectrum guaranteed by the AME construction.
 
 **Nakcho Choi directed the investigation.** He proposed testing geometric constructions, including a tetrahedral representation, as well as orbitals, spin, biaxial nematic order and Dirac anticommutation. He directed the experiments and asked whether the 19-party method would extend to other party counts. AI assistance translated these questions into mathematical constraints, implemented searches and checks, and built the visualization. Choi selected the results to document and communicate. For example, the nematic analogy prompted a separate accounting of the repair on one cut and the cost on the other 34. The geometric approach identified which local deformations preserve all 34 good cuts. [Geometry](research/ame84/finite_geometry/REPORT.md) · [Nematic experiment](research/ame84/BIAXIAL.md) · [Dirac construction](research/ame84/dirac/tie.py)
 

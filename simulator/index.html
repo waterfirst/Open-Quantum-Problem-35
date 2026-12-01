@@ -11,6 +11,8 @@
     <title>AME · Entanglement explorer</title>
     <link rel="stylesheet" href="style.css" />
     <script defer src="data.js"></script>
+    <script defer src="dynamics.js"></script>
+    <script defer src="scope.js"></script>
     <script defer src="explorer.js"></script>
   </head>
   <body>
@@ -32,7 +34,63 @@
         얽힘 시뮬레이터
       </h1>
       <p id="intro"></p>
-      <nav id="systems" aria-label="Systems"></nav>
+      <div class="system-controls">
+        <nav id="systems" aria-label="Systems"></nav>
+        <div id="modes"></div>
+      </div>
+      <section class="instrument" aria-labelledby="instrumentTitle">
+        <div class="instrument-head">
+          <div>
+            <span class="system-label" id="instrumentSystem"></span>
+            <h2 id="instrumentTitle"></h2>
+          </div>
+          <div class="instrument-value">
+            <output id="instrumentPosition"></output
+            ><small id="instrumentUnit"></small>
+          </div>
+        </div>
+        <div class="instruments">
+          <figure class="plot-scope">
+            <figcaption id="plotTitle"></figcaption>
+            <canvas id="scopePlot" role="img"></canvas>
+            <div id="plotKey" class="chart-key"></div>
+          </figure>
+          <div class="instrument-side">
+            <section id="cutPanel">
+              <div class="scope-sub">
+                <h3
+                  data-ko="35개 분할의 손실"
+                  data-en="Loss across all 35 cuts"
+                ></h3>
+                <span id="cutSummary"></span>
+              </div>
+              <div id="cutTiles"></div>
+              <small id="cutHint"></small>
+            </section>
+            <figure id="tracePanel">
+              <figcaption id="traceTitle"></figcaption>
+              <canvas id="scopeTrace" role="img"></canvas>
+              <div id="traceNote"></div>
+            </figure>
+          </div>
+        </div>
+        <div class="transport">
+          <button type="button" id="play"></button
+          ><button type="button" id="prev" aria-label="Previous">&#9664;</button
+          ><input
+            id="scrub"
+            type="range"
+            min="0"
+            max="180"
+            step="1"
+            value="0"
+          /><button type="button" id="next" aria-label="Next">&#9654;</button
+          ><button type="button" id="speed">1×</button>
+        </div>
+        <div class="frame-label">
+          <span id="frameText"></span><span id="frameStats"></span>
+        </div>
+      </section>
       <div class="workspace">
         <section class="plot">
           <div class="section-head">
@@ -69,7 +127,6 @@
             <h2 data-ko="부분상태" data-en="Reduced state">부분상태</h2>
             <span>ρ<sub>A</sub></span>
           </div>
-          <div id="modes"></div>
           <h3 id="verdict"></h3>
           <p id="why"></p>
           <dl>
@@ -86,6 +143,14 @@
               <dd id="purity"></dd>
             </div>
           </dl>
+          <figure class="eigen">
+            <figcaption
+              data-ko="부분상태의 고윳값"
+              data-en="Reduced-state eigenvalues"
+            ></figcaption>
+            <canvas id="eigenPlot" role="img"></canvas>
+            <div id="eigenText"></div>
+          </figure>
           <div class="spectrum">
             <div class="section-head">
               <strong
@@ -99,14 +164,6 @@
           </div>
         </section>
       </div>
-      <section class="cuts" id="cutPanel">
-        <div class="section-head">
-          <h2 data-ko="35개 균형 분할" data-en="All 35 balanced cuts"></h2>
-          <span id="cutSummary"></span>
-        </div>
-        <p id="cutHint"></p>
-        <div id="cutTiles"></div>
-      </section>
       <section class="info">
         <div>
           <h2 id="methodTitle"></h2>
