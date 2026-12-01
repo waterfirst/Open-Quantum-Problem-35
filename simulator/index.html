@@ -9,11 +9,11 @@
       content="Explore the reduced states of an eight-ququart graph and three odd-party AME constructions."
     />
     <title>AME · Entanglement explorer</title>
-    <link rel="stylesheet" href="style.css" />
-    <script defer src="data.js"></script>
-    <script defer src="dynamics.js"></script>
-    <script defer src="scope.js"></script>
-    <script defer src="explorer.js"></script>
+    <link rel="stylesheet" href="style.css?v=daaf0e3cbe7c" />
+    <script defer src="data.js?v=48606ee3c047"></script>
+    <script defer src="dynamics.js?v=cf9f591e1ff3"></script>
+    <script defer src="scope.js?v=38645638ab1a"></script>
+    <script defer src="explorer.js?v=5273efd26079"></script>
   </head>
   <body>
     <header>
@@ -49,6 +49,19 @@
             ><small id="instrumentUnit"></small>
           </div>
         </div>
+        <div class="transport">
+          <button type="button" id="play"></button
+          ><button type="button" id="prev" aria-label="Previous">&#9664;</button
+          ><input
+            id="scrub"
+            type="range"
+            min="0"
+            max="180"
+            step="1"
+            value="0"
+          /><button type="button" id="next" aria-label="Next">&#9654;</button
+          ><button type="button" id="speed">1×</button>
+        </div>
         <div class="instruments">
           <figure class="plot-scope">
             <figcaption id="plotTitle"></figcaption>
@@ -74,20 +87,11 @@
             </figure>
           </div>
         </div>
-        <div class="transport">
-          <button type="button" id="play"></button
-          ><button type="button" id="prev" aria-label="Previous">&#9664;</button
-          ><input
-            id="scrub"
-            type="range"
-            min="0"
-            max="180"
-            step="1"
-            value="0"
-          /><button type="button" id="next" aria-label="Next">&#9654;</button
-          ><button type="button" id="speed">1×</button>
-        </div>
         <div class="frame-label">
+          <span class="live-loss"
+            ><span data-ko="선택 손실률" data-en="Subset loss"></span>
+            <strong id="liveLoss"></strong
+          ></span>
           <span id="frameText"></span><span id="frameStats"></span>
         </div>
       </section>
@@ -99,12 +103,14 @@
           </div>
           <div id="ring">
             <div class="orbit"></div>
-            <div class="center" aria-hidden="true">
-              <small id="kept"></small><strong id="number"></strong
-              ><span id="total"></span>
+            <div class="center">
+              <small data-ko="선택 손실률" data-en="Subset loss"></small>
+              <output id="selectionLoss" aria-live="off"></output>
+              <span><b id="number"></b><span id="total"></span></span>
             </div>
             <div id="nodes"></div>
           </div>
+          <div id="selectedIds"></div>
           <div class="legend">
             <span
               ><i></i
@@ -121,6 +127,11 @@
             <button id="preset"></button><button id="balanced"></button
             ><button id="invert"></button>
           </div>
+          <p
+            class="loss-reference"
+            data-ko="손실률은 선택한 A의 순도가 최대혼합 기준을 얼마나 초과하는지 나타냅니다. 0%는 최대혼합, 300%는 기준 순도의 4배입니다."
+            data-en="Loss is the percentage by which the purity of A exceeds its maximally mixed value. At 0% it is maximally mixed. At 300% its purity is four times the baseline."
+          ></p>
         </section>
         <section class="readout" aria-live="polite">
           <div class="section-head">

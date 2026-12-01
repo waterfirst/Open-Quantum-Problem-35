@@ -1,4 +1,5 @@
 """Export small Pauli generators without lossy JavaScript 64-bit integers."""
+import hashlib
 import json
 import re
 import sys
@@ -53,3 +54,14 @@ circuits = {n: read_gates(n) for n in (19,21,23)}
     "const generators = "+json.dumps(data, indent=1)+";\n"
     + "const phaseClasses = "+json.dumps(codes)+";\n"
     + "const seedGates = "+json.dumps(circuits, separators=(",",":"))+";\n")
+
+# Pages can cache the HTML and scripts for different lengths of time.
+# Re-run this exporter after updating a player asset to refresh its URL.
+def version_asset(match):
+    attribute, filename = match.groups()
+    digest = hashlib.sha256((here / filename).read_bytes()).hexdigest()[:12]
+    return f'{attribute}="{filename}?v={digest}"'
+
+index = here / "index.html"
+index.write_text(re.sub(r'(href|src)="([\w.-]+\.(?:css|js))(?:\?v=[0-9a-f]+)?"',
+                        version_asset, index.read_text()))

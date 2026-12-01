@@ -157,8 +157,10 @@ function render() {
   }
   const d = target || n === 8 ? localD() : 2;
   el("dimension").textContent = t("입자당 ", "Local dimension ") + d;
-  el("kept").textContent = t("선택한 입자", "Observed parties");
-  el("total").textContent = t("전체 " + n + "개", "out of " + n);
+  el("total").textContent = t(
+    " / " + n + "개 입자 선택",
+    " / " + n + " parties selected",
+  );
   el("preset").textContent =
     n === 8
       ? t("결함 분할", "Defective cut")
@@ -195,6 +197,11 @@ function render() {
   configureScope();
   drawFrame();
 }
+function formatPercent(value) {
+  if (value >= 1e6 || (value > 0 && value < 0.01))
+    return value.toExponential(2) + "%";
+  return Number(value.toFixed(2)) + "%";
+}
 function drawFrame() {
   el("verdict")
     .closest("section")
@@ -214,6 +221,18 @@ function drawFrame() {
       "aria-pressed",
       String(!target && step === 180),
     );
+  const percent = result.flat
+    ? 100 * Number(full / result.rank - 1n)
+    : 100 * Math.max(0, Number(full) * result.purity - 1);
+  const rate = formatPercent(percent);
+  el("selectionLoss").textContent = rate;
+  el("selectionLoss").classList.toggle("positive", percent > 0);
+  el("selectionLoss").classList.toggle("compact", rate.length > 6);
+  el("liveLoss").textContent = rate;
+  const ids = Array.from({ length: n }, (_, i) => i + 1).filter(
+    (i) => selected & (1 << (i - 1)),
+  );
+  el("selectedIds").textContent = "A = {" + ids.join(", ") + "}";
   el("number").textContent = a;
   const gate =
     !target && n !== 8 && step ? seedGates[n][step - 1].slice(1) : [];
@@ -294,18 +313,17 @@ el("prev").onclick = () => seek(position() - 1);
 el("next").onclick = () => seek(position() + 1);
 el("speed").onclick = () => {
   speed = speed === 1 ? 2 : speed === 2 ? 0.5 : 1;
-  startTime = performance.now();
-  startStep = position();
+  syncPlaybackClock();
   render();
 };
 el("scrub").oninput = (e) => seek(Number(e.target.value));
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden && playing) {
-    stopPlayback();
-    render();
-  }
-});
-new ResizeObserver(() => drawFrame()).observe(el("scopePlot"));
+document.addEventListener("visibilitychange", syncPlaybackClock);
+window.addEventListener("pageshow", syncPlaybackClock);
+if (typeof ResizeObserver === "function") {
+  new ResizeObserver(drawFrame).observe(el("scopePlot"));
+} else {
+  window.addEventListener("resize", drawFrame);
+}
 setSystem(
   [8, 19, 21, 23].includes(Number(params.get("n")))
     ? Number(params.get("n"))

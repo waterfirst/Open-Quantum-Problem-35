@@ -29,31 +29,35 @@ function applyStep(value) {
   if (target) selected = 2 ** i - 1;
   else step = i;
 }
-function togglePlayback() {
-  if (playing) {
-    stopPlayback();
-    render();
-    return;
+function advancePlayback(time) {
+  if (!playing || document.hidden) return;
+  const elapsed = Math.max(0, time - startTime);
+  const next = Math.min(
+    maxStep(),
+    startStep + Math.floor((elapsed * maxStep() * speed) / 12000),
+  );
+  if (next !== position()) {
+    applyStep(next);
+    if (next === maxStep()) playing = false;
+    drawFrame();
   }
-  if (position() === maxStep()) applyStep(0);
-  playing = true;
+  if (playing) animation = requestAnimationFrame(advancePlayback);
+}
+function syncPlaybackClock() {
+  cancelAnimationFrame(animation);
+  if (!playing || document.hidden) return;
   startTime = performance.now();
   startStep = position();
-  render();
-  function advance(time) {
-    if (!playing) return;
-    const v = Math.min(
-      maxStep(),
-      startStep + Math.floor(((time - startTime) * maxStep() * speed) / 12000),
-    );
-    if (v !== position()) {
-      applyStep(v);
-      if (v === maxStep()) playing = false;
-      drawFrame();
-    }
-    if (playing) animation = requestAnimationFrame(advance);
+  animation = requestAnimationFrame(advancePlayback);
+}
+function togglePlayback() {
+  if (playing) stopPlayback();
+  else {
+    if (position() === maxStep()) applyStep(0);
+    playing = true;
+    syncPlaybackClock();
   }
-  animation = requestAnimationFrame(advance);
+  render();
 }
 function seek(value) {
   stopPlayback();
@@ -102,7 +106,8 @@ function updateTiles() {
     b.className = clear ? "" : "bad";
     b.setAttribute("aria-pressed", String(active));
     b.style.setProperty("--strength", String(Math.sqrt(loss / 3)));
-    b.title = cutName(mask) + " · " + t("손실 ", "Loss ") + loss.toFixed(4);
+    b.title =
+      cutName(mask) + " · " + t("손실률 ", "Loss ") + formatPercent(100 * loss);
     b.setAttribute("aria-label", b.title);
   }
   el("cutSummary").textContent =
@@ -120,6 +125,7 @@ function canvasView(id) {
     canvas.height = h;
   }
   const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
   ctx.setTransform(scale, 0, 0, scale, 0, 0);
   ctx.clearRect(0, 0, box.width, box.height);
   return { ctx, w: box.width, h: box.height };
@@ -280,7 +286,10 @@ function configureScope() {
   el("plotTitle").textContent = target
     ? t("선택 입자 수에 따른 엔트로피 (bit)", "Entropy by subset size (bits)")
     : n === 8
-      ? t("위상각에 따른 분할 손실", "Cut loss along the phase path")
+      ? t(
+          "위상각에 따른 분할 손실 (1 = 100%)",
+          "Cut loss along the phase path (1 = 100%)",
+        )
       : t(
           "데이터·참조 큐비트에 적용한 게이트",
           "Gates on data and reference qubits",
@@ -384,7 +393,12 @@ function drawScope(result) {
       "  " +
       Number(result.purity.toPrecision(6));
     el("frameStats").textContent =
-      t("평균 손실", "Mean loss") + "  " + meanLoss(p).toFixed(5);
+      t("35개 평균", "35-cut mean") +
+      "  " +
+      formatPercent(100 * meanLoss(p)) +
+      "  (L=" +
+      meanLoss(p).toFixed(5) +
+      ")";
   } else {
     const model = circuitFrames(n);
     if (traceKey !== n + "-" + selected) {
