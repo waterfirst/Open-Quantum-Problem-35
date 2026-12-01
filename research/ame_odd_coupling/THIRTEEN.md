@@ -1,5 +1,8 @@
 # Thirteen qubits and six-site marginals
 
+Pandya subsequently gave a closed-form mixed-phase AME(13,26) construction using collective cancellation. The six-uniform qubit seed of rank 9 through 13 remains a separate question. [Author’s public construction and exact checker](https://github.com/palashpandya/ame-constructions-composite)
+
+
 A rank of 9 through 13 for a six-uniform mixture on 13 qubits would suffice for AME(13,26). At this field size the 14-party parent is available. At field sizes 9 and 11 the parent is a separate requirement. The published unrestricted rank interval is 9 through 16. [Pandya, Theorem II.6, Proposition II.7, Appendix F.4](https://arxiv.org/html/2611.17216v2)
 
 ## A restriction on the support of any solution

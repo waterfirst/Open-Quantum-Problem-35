@@ -8,6 +8,14 @@
 
 이 후보로 전체 순수 상태에서의 최저 손실에 상한이 생겼다. 현재 확인한 범위는 $0 \le L_{\min} \le 3/35$다. 최솟값이 0인지는 열려 있다. [LeftToSolve 문제](https://lefttosolve.com/p/OpenQuantumProblem35.oqp_35) · [한국어·영어 연구 노트](PROGRESS.md)
 
+### 8입자에서 출발해 19·21·23입자로
+
+[얽힘 시뮬레이터 열기](https://waterfirst.github.io/Open-Quantum-Problem-35/simulator/?lang=ko). 8입자를 고르고 **1247**을 누르면 그래프 후보는 256차원 중 64차원을 차지한다. 같은 분할에서 **디랙 구성**으로 바꾸면 256차원을 모두 채운다. **1456**을 누르면 그 수리의 비용이 보인다. 19·21·23입자 탭에서는 보는 입자를 바꾸며 큐비트 혼합상태의 랭크·순도·엔트로피를 계산하고, 결합 정리가 보장하는 전체 AME의 스펙트럼과 비교할 수 있다.
+
+**최낙초(Nakcho Choi)가 연구 질문과 탐색 방향을 정했다.** 기하학적 접근, 구면 위의 정사면체, 오비탈과 스핀, 이축 네마틱 액정의 정렬, 디랙 행렬의 반교환 관계를 이 문제에 적용해 보자고 제안하고 각 실험을 지시했다. AI가 그 지시를 부호·행렬·목적함수로 옮기고 탐색 코드, 검산과 시각화를 작성했다. 예를 들어 액정에서 착안한 질문은 한 분할의 수리량과 다른 34개 분할의 손실을 따로 재는 계산이 됐다. 기하학적 분석에서는 34개를 동시에 보존하는 국소 변형을 조사했다. 최낙초는 19입자에서 얻은 방법이 다른 입자 수에도 통하는지 후속 검토를 요청하고, 어떤 결과를 연구 기록에 남기고 저자에게 공유할지 결정했다. [기하학적 분석](research/ame84/finite_geometry/REPORT.md) · [액정에서 착안한 실험](research/ame84/BIAXIAL.md) · [디랙 행렬 검산](research/ame84/dirac/tie.py)
+
+8입자에서 익힌 안정화자 검산을 다른 입자 수에도 쓸 수 있었다. 19입자에는 18자리 부호를, 21·23입자에는 별도의 30자리 이차잉여 부호를 사용한다. Pandya의 정리 II.6과 결합하면 각각 **AME(19,262), AME(21,514), AME(23,262)**에서 시작하는 세 무한 계열을 얻는다. 8입자 4준위 상태의 존재 여부, 세 홀수 입자 수에서 가능한 모든 차원의 분류, 결과의 문헌상 최초성은 열려 있다. [증명·생성자·회로](research/ame_odd_coupling/FAMILIES.md)
+
 ### 그림으로 보는 문제의 의미
 
 ![물음표가 붙은 8입자 목표와, 존재가 알려진 4입자·6입자 AME를 나란히 놓은 개념도](figures/ame-concept.png)
@@ -101,7 +109,7 @@ GF(4) 선형 OA1024와 이진 이차 부호족의 세 지지집합 유형을 전
 
 19개 입자에서는 **홀수 소수 거듭제곱 $q\ge128$마다 AME$(19,2q)$**를 구성할 수 있다. 첫 예는 $q=131$인 AME(19,262)다. 공개된 18자리 부호에 한 큐비트를 붙여 얻은 128개 기저 상태를 유한체 다항식과 짝지었다. 19개 중 어느 9개를 골라도 나머지 10개의 값이 다항식을 결정해 서로 다른 항의 간섭이 사라진다. $q=131$에서 9개 선택과 그 10개 여집합의 행렬식을 각각 92,378번 검사했다. Lean으로 유한체 쪽 부분 추적의 비정규화 행 내적이 같은 행에서 1, 다른 행에서 0임을 증명했다. Pandya의 따름정리 II.2에 19를 대입한 충분조건은 $q\ge131{,}072$다. 같은 논문의 정리 II.6과 부록 B.2의 부호에서 $q\ge128$을 도출했다. 문헌상 최초성과 최적 경계는 미확정이다. 8입자에서는 두 큐비트 층 중 한 층이 모든 4입자 간섭을 없앤다는 가정이 256차원에 277개의 직교 벡터를 요구한다. 이 방식의 실패는 AME(8,4)의 일반 비존재를 뜻하지 않는다. [구성과 증명](research/ame_odd_coupling/REPORT.md) · [Lean 보조정리](research/ame_odd_coupling/PolynomialCut.lean) · [Pandya의 결합 정리와 9입자 분류](https://arxiv.org/html/2611.17216v2)
 
-13큐비트에서 여섯 자리 축약이 모두 최대혼합인 상태의 순위가 9~13이면 AME(13,26)을 구성할 수 있다. 그런 상태의 지지공간을 포함하는 안정화자 공간은 최소 64차원이어야 함을 보였다. 64차원 공간 네 곳에서 순위 13을 탐색한 여덟 번의 최저 평균 순도 손실은 0.00145994였다. 1,716개 축약행렬을 직접 검산했다. 19큐비트에서는 Pandya의 순위 부등식으로 아홉 자리 최대혼합 상태의 최소 순위에 대해 **19 이상, 128 이하**를 얻었다. 순위 18의 모순과 순위 19의 LP 가능점은 유리수로 검산했다. [13큐비트 증명과 검색](research/ame_odd_coupling/THIRTEEN.md) · [19큐비트 인증서](research/ame_odd_coupling/rank19-lp.json)
+Pandya는 혼합 위상 구성으로 AME(13,26)의 존재를 보였다. 여섯 자리 축약이 모두 최대혼합인 13큐비트 상태의 순위가 9~13이면 같은 AME(13,26)을 별도의 경로로 구성할 수 있다. 그런 상태의 지지공간을 포함하는 안정화자 공간은 최소 64차원이어야 함을 보였다. 64차원 공간 네 곳에서 순위 13을 탐색한 여덟 번의 최저 평균 순도 손실은 0.00145994였다. 1,716개 축약행렬을 직접 검산했다. 19큐비트에서는 Pandya의 순위 부등식으로 아홉 자리 최대혼합 상태의 최소 순위에 대해 **19 이상, 128 이하**를 얻었다. 순위 18의 모순과 순위 19의 LP 가능점은 유리수로 검산했다. [13큐비트 증명과 검색](research/ame_odd_coupling/THIRTEEN.md) · [19큐비트 인증서](research/ame_odd_coupling/rank19-lp.json)
 
 ### 왜 3/35 미만이 어려운가
 
@@ -200,6 +208,15 @@ RTX 5060 Laptop GPU에서 기본 설정의 12회를 모두 마쳤다. 유한 회
 
 ## English
 
+### From the eight-party search to three odd-party families
+
+[Open the interactive simulator](https://waterfirst.github.io/Open-Quantum-Problem-35/simulator/?lang=en). On eight parties, compare the graph and Dirac constructions on cuts 1247 and 1456 to see the defect move. On 19, 21 and 23 parties, select a subset to compute its seed spectrum and compare it with the spectrum guaranteed by the AME construction.
+
+**Nakcho Choi directed the investigation.** He proposed testing geometric constructions, including a tetrahedral representation, as well as orbitals, spin, biaxial nematic order and Dirac anticommutation. He directed the experiments and asked whether the 19-party method would extend to other party counts. AI assistance translated these questions into mathematical constraints, implemented searches and checks, and built the visualization. Choi selected the results to document and communicate. For example, the nematic analogy prompted a separate accounting of the repair on one cut and the cost on the other 34. The geometric approach identified which local deformations preserve all 34 good cuts. [Geometry](research/ame84/finite_geometry/REPORT.md) · [Nematic experiment](research/ame84/BIAXIAL.md) · [Dirac construction](research/ame84/dirac/tie.py)
+
+The stabilizer checks developed in the eight-party investigation transfer to other seeds. A length-18 code at 19 parties and a separate length-30 quadratic-residue code at 21 and 23 parties satisfy Pandya’s Theorem II.6. The resulting infinite families start at **AME(19,262), AME(21,514) and AME(23,262)**. AME(8,4), the complete dimension lists for the three odd party counts, and historical priority remain open here. [Derivation, certificates and circuits](research/ame_odd_coupling/FAMILIES.md)
+
+
 We publish a pure state of eight four-level particles that is **exactly maximally entangled across 34 of the 35 balanced bipartitions**. Its normalized mean purity loss is **3/35 ≈ 0.08571429**. The previous best in this project under the same loss function was **8/35 ≈ 0.22857143**, a relative reduction of **62.5%**. The published amplitudes reproduce these values using integer arithmetic.
 
 The candidate gives an upper bound on the minimum over all pure states. Our results establish $0 \le L_{\min} \le 3/35$. Whether the minimum equals zero remains open in this work. [LeftToSolve problem](https://lefttosolve.com/p/OpenQuantumProblem35.oqp_35) · [Korean and English research note](PROGRESS.md)
@@ -297,7 +314,7 @@ A different circulant graph cancels the interference for all six sheet pairs on 
 
 At nineteen parties we obtain **AME$(19,2q)$ for every odd prime power $q\ge128$**. The first example is AME(19,262) at $q=131$. Appending a qubit to a published length-18 code gives 128 basis states, which we pair with finite-field polynomials. For any nine parties, the ten complementary evaluations determine the polynomial, eliminating the cross terms. At $q=131$ we checked 92,378 nine-site determinants and 92,378 complementary ten-site determinants. A Lean lemma proves that the unnormalized row inner product for the field factor is one on equal rows and zero otherwise. Pandya’s Corollary II.2 specializes to the sufficient condition $q\ge131{,}072$ at 19 parties. The sharper sufficient condition $q\ge128$ follows from the same paper’s Theorem II.6 and the seed in Appendix B.2. Historical priority and optimality are undetermined. At eight parties, making one qubit layer cancel every four-site transition would require 277 orthogonal vectors in dimension 256. This excludes that construction and leaves the unrestricted AME(8,4) question open. [Construction and proof](research/ame_odd_coupling/REPORT.md) · [Lean lemma](research/ame_odd_coupling/PolynomialCut.lean) · [Pandya’s coupling theorem and nine-party classification](https://arxiv.org/html/2611.17216v2)
 
-On 13 qubits, a six-uniform state of rank 9 through 13 would give AME(13,26). We show that any stabilizer space containing its support must have dimension at least 64. Eight rank-13 searches in four 64-dimensional spaces reached a best mean purity loss of 0.00145994, checked directly on all 1,716 marginals. On 19 qubits, Pandya’s rank inequalities and the explicit mixture give **19 through 128** as bounds on the minimum rank of a nine-uniform state. Both the contradiction at rank 18 and a feasible LP point at rank 19 have exact rational checks. [Thirteen-qubit proof and search](research/ame_odd_coupling/THIRTEEN.md) · [Nineteen-qubit certificates](research/ame_odd_coupling/rank19-lp.json)
+Pandya gives a closed-form AME(13,26) state by collective phase cancellation. A six-uniform 13-qubit state of rank 9 through 13 would supply another construction. We show that any stabilizer space containing its support must have dimension at least 64. Eight rank-13 searches in four 64-dimensional spaces reached a best mean purity loss of 0.00145994, checked directly on all 1,716 marginals. On 19 qubits, Pandya’s rank inequalities and the explicit mixture give **19 through 128** as bounds on the minimum rank of a nine-uniform state. Both the contradiction at rank 18 and a feasible LP point at rank 19 have exact rational checks. [Thirteen-qubit proof and search](research/ame_odd_coupling/THIRTEEN.md) · [Nineteen-qubit certificates](research/ame_odd_coupling/rank19-lp.json)
 
 ### Why it is hard to go below 3/35
 

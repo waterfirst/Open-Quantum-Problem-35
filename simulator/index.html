@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#133832" />
+    <meta
+      name="description"
+      content="Explore the reduced states of an eight-ququart graph and three odd-party AME constructions."
+    />
+    <title>AME · Entanglement explorer</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="data.js"></script>
+    <script defer src="explorer.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="../"
+          ><span class="mark" aria-hidden="true">∿</span> Open Quantum Problem
+          35</a
+        >
+        <div>
+          <a href="https://github.com/waterfirst/Open-Quantum-Problem-35"
+            >GitHub ↗</a
+          ><button id="lang" type="button">English</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <h1 data-ko="얽힘 시뮬레이터" data-en="Entanglement explorer">
+        얽힘 시뮬레이터
+      </h1>
+      <p id="intro"></p>
+      <nav id="systems" aria-label="Systems"></nav>
+      <div class="workspace">
+        <section class="plot">
+          <div class="section-head">
+            <h2 data-ko="입자 선택" data-en="Select parties">입자 선택</h2>
+            <span id="dimension"></span>
+          </div>
+          <div id="ring">
+            <div class="orbit"></div>
+            <div class="center" aria-hidden="true">
+              <small id="kept"></small><strong id="number"></strong
+              ><span id="total"></span>
+            </div>
+            <div id="nodes"></div>
+          </div>
+          <div class="legend">
+            <span
+              ><i></i
+              ><b
+                data-ko="관찰하는 입자 A"
+                data-en="Observed subset A"
+              ></b></span
+            ><span
+              ><i class="off"></i
+              ><b data-ko="추적 소거" data-en="Traced out"></b
+            ></span>
+          </div>
+          <div class="actions">
+            <button id="preset"></button><button id="balanced"></button
+            ><button id="invert"></button>
+          </div>
+        </section>
+        <section class="readout" aria-live="polite">
+          <div class="section-head">
+            <h2 data-ko="부분상태" data-en="Reduced state">부분상태</h2>
+            <span>ρ<sub>A</sub></span>
+          </div>
+          <div id="modes"></div>
+          <h3 id="verdict"></h3>
+          <p id="why"></p>
+          <dl>
+            <div>
+              <dt data-ko="랭크" data-en="Rank"></dt>
+              <dd id="rank"></dd>
+            </div>
+            <div>
+              <dt data-ko="엔트로피" data-en="Entropy"></dt>
+              <dd id="entropy"></dd>
+            </div>
+            <div>
+              <dt data-ko="순도" data-en="Purity"></dt>
+              <dd id="purity"></dd>
+            </div>
+          </dl>
+          <div class="spectrum">
+            <div class="section-head">
+              <strong
+                data-ko="고윳값이 양수인 차원"
+                data-en="Dimensions with positive eigenvalues"
+              ></strong
+              ><span id="density"></span>
+            </div>
+            <div class="track"><i id="fill"></i></div>
+            <small id="spectrumText"></small>
+          </div>
+        </section>
+      </div>
+      <section class="cuts" id="cutPanel">
+        <div class="section-head">
+          <h2 data-ko="35개 균형 분할" data-en="All 35 balanced cuts"></h2>
+          <span id="cutSummary"></span>
+        </div>
+        <p id="cutHint"></p>
+        <div id="cutTiles"></div>
+      </section>
+      <section class="info">
+        <div>
+          <h2 id="methodTitle"></h2>
+          <p id="method"></p>
+        </div>
+        <div class="links">
+          <a id="proof" href="#"></a><a id="circuit" href="#"></a>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>Open Quantum Problem 35</span
+      ><span
+        data-ko="이상적 상태의 수학적 시뮬레이션"
+        data-en="Mathematical simulation of ideal states"
+      ></span>
+    </footer>
+  </body>
+</html>

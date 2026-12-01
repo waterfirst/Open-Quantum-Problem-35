@@ -70,3 +70,20 @@ OPENBLAS_NUM_THREADS=1 python3 paired_labels.py
 OPENBLAS_NUM_THREADS=1 python3 sheet_arcs.py
 OPENBLAS_NUM_THREADS=1 python3 search.py
 ```
+
+## A local-basis comparison at equal loss
+
+Two eight-ququart candidates can both have one defective cut with purity excess 3/256, 34 maximally mixed cuts and mean loss 3/35. A phase test distinguishes the public graph and the numerical defect-3 candidate shared by Palash Pandya. The comparison is numerical and gives evidence that they lie in different local-unitary and party-permutation orbits. The author's attachment is needed to rerun its side of the comparison.
+
+On each side of the exceptional cut, flatten the four-party marginal in single-site operator space versus the other three sites. For these inputs the four leading operator singular values are 1/16. Their local span is the full diagonal algebra in a recovered basis. The checker diagonalizes a generic Hermitian element and verifies that the marginal lies in the resulting diagonal operator span at each site. In the ideal algebra the four minimal projectors determine the basis up to phases and permutations. In that basis the state occupies a 64-by-64 block of modulus 1/64. On either side its support consists of quadruples of two-bit symbols with XOR zero, after sitewise relabeling.
+
+Split a half into two pairs. For a fixed nonzero symbol s, add s to both digits of the first pair (shift u) or both digits of the second pair (shift v). On the block of unit phases h compute h(x)h(x+u+v) times the conjugate of h(x+u)h(x+v), keeping the opposite half fixed. Every single-site phase cancels. All permutations of four symbols are affine maps over F₂². Preservation of the parity support forces the same invertible linear part on all four sites, as seen by shifting two digits by the same s. Thus relabeling permutes s simultaneously and translations change only the base point. We test every base point, all three symbols and the three pairings on each half. Count pairings whose rectangle is uniformly +1. The unordered pair of counts survives exchange of the halves and arbitrary party relabeling in the ideal model.
+
+| Input | Positive pairings on the two halves | Norm outside the recovered support |
+|---|---|---:|
+| Public graph | {1,1} | 8.8 × 10⁻¹⁶ |
+| Pandya defect-3 vector | {1,3} | 1.95 × 10⁻⁸ |
+
+A second calculation after eight local unitary changes and a site permutation reproduced both signatures. The maximum deviation of the tested rectangle phases from their assigned signs was below 2 × 10⁻¹⁵ in these runs. These residuals quantify the tests performed. They do not certify a distance between unrestricted orbits. [Checker](phase_rectangles.py)
+
+We also tested every normalized complex superposition in each of the two raw spans formed by the public graph and one Pandya vector. On the Bloch sphere of a span the mean loss is a quadratic function. Expanding about the graph and bounding its linear and quadratic terms gives a numerical lower estimate of 0.0857142857142857 for each span, equal to 3/35 to floating-point precision. This test fixes the relative site and basis conventions of the supplied files. AME(8,4) remains open. Run `OPENBLAS_NUM_THREADS=1 python3 span_loss.py graph-signs.npy SECOND.npy` with paths to the inputs. [Span calculation](span_loss.py)

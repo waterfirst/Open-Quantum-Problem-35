@@ -1,0 +1,12 @@
+{
+  "nonidentity_logical_minimum_weights": {
+    "5": 648,
+    "6": 1953,
+    "7": 1368,
+    "8": 126
+  },
+  "checked_hyperplanes": 4095,
+  "orbits": 237,
+  "hyperplanes_with_two_new_checks": 0,
+  "hyperplanes_with_spectral_pairing": 1296
+}
