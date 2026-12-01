@@ -1,5 +1,7 @@
 # Open Quantum Problem 35 · AME(8,4)
 
+**[▶ 시뮬레이터 실행](https://waterfirst.github.io/Open-Quantum-Problem-35/simulator/?lang=ko) · [Launch simulator](https://waterfirst.github.io/Open-Quantum-Problem-35/simulator/?lang=en)**
+
 [한국어](#한국어) · [English](#english)
 
 ## 한국어
